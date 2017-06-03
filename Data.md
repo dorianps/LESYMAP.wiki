@@ -6,6 +6,7 @@ The package includes the following data:
 * **Parcellation:** 403 functional areas and white matter tracts, created by combining three different atlases.
   
   
+  
 ### Data location
 Paste the following lines to find the data folder on your computer:
 ```
