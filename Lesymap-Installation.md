@@ -72,7 +72,7 @@ The LESYMAP package is nothing but a bunch of files that are included in R when 
 # Step 1: download the package from github and unzip it.
 # Step 2: source all R files
 for (myf in Sys.glob('/path/to/LESYMAP/R/*.R')) source(myf) # sourcing R file
-for (myf in Sys.glob('/path/to/LESYMAP/src/LESYMAP/*.cpp')) Rcpp::sourceCpp(myf) # compiling C++ files
+for (myf in Sys.glob('/path/to/LESYMAP/src/*.cpp')) Rcpp::sourceCpp(myf) # compiling C++ files
 ```
 
 *****  
