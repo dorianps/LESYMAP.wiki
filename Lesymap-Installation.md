@@ -3,7 +3,7 @@ Lesymap needs only 1-2 minutes to install. However, it relies on the ANTsR neuro
 ## METHOD 1: Use devtools to install everything without leaving R:
 ```
 # Step 1: get the devtools package
-install.packages('devtools')
+install.packages('devtools', repos='http://cloud.r-project.org/')
 # Step 2: ask devtools to install everything else
 devtools::install_github('dorianps/LESYMAP', dependencies = c("Depends", "Imports", "LinkingTo", "Suggests"))
 ```
