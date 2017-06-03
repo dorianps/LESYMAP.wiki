@@ -46,7 +46,7 @@ sudo R CMD INSTALL LESYMAP
 I am aware that you probably just want to try the package, and those failures during installation are discouraging. Unfortunately, there is no way around. R is a powerful language with thousands of packages available. With power comes responsibility. Packages form a dependency structure, and if one is missing the entire structure may required may fall short. Here are e few errors I have noticed from installations in Linux:
 
 #### Installation on a "virgin" Ubuntu machine (WSL).
-In this case the the libcurl library was missing, and R better be the most recent one.
+In this case the the libcurl library was missing, and R better be the most recent one. Here is the code:
 ```
 apt-get install libcurl4-openssl-dev
 
@@ -65,7 +65,7 @@ devtools::install_github('dorianps/LESYMAP', dependencies = c("Depends", "Import
 If your R version is below 3.2, devtools might produce an error about missing function `trimws`. This is because the developers have updated the devtools package for R 3.2 and above, and the for some reason is still being installed on earlier versions. The only workaround I know is to use R 3.2 and above
 
 
-#### Brute force installation.
+#### Simply sourcing the files.
 The LESYMAP package is nothing but a bunch of files that are included in R when you load the package. This means you can conceptually source the files yourself. You can do this with the code below to get some basic functionality, but LESYMAP will still require the ANTsR package, and may not work:
 ```
 # Step 1: download the package from github and unzip it.
