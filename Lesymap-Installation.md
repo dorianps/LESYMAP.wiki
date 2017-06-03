@@ -1,4 +1,4 @@
-Lesymap is a small package that needs only 1-2 minutes to install. However, it relies on the ANTsR neuroimaging suite, which takes longer to install.
+Lesymap needs only 1-2 minutes to install. However, it relies on the ANTsR neuroimaging suite, which takes longer.
 
 ## METHOD 1: Use devtools to install everything without leaving R:
 ```
