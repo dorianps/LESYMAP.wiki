@@ -76,4 +76,4 @@ for (myf in Sys.glob('/path/to/LESYMAP/src/LESYMAP/*.cpp')) Rcpp::sourceCpp(myf)
 
 *****  
 
-If nothing of these work, you should look online for the specific error produced and try to fix it. You can also post an issue here on Github, or on the [ANTsR issues page](https://github.com/stnava/ANTsR/issues).
+If nothing of these work, you should look online for the specific error produced and try to fix it. You can also post an issue [here](https://github.com/dorianps/LESYMAP/issues), or on the [ANTsR issues page](https://github.com/stnava/ANTsR/issues).
