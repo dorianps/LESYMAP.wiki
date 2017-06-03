@@ -29,7 +29,7 @@ Chances are that you are missing one or more of the packages required by ANTsR. 
 ## Installation frustrations
 I am aware that you probably just want to try the package, and those failures during installation is why you never wanted to become a programmer. Unfortunately, there is no way around. R is a powerful language, with power comes great responsibility. Here are some of the errors I have noticed during installation and how to resolve them:
 
-#### Installation of a "virgin" machine.
+#### Installation on a "virgin" machine.
 When basic libraries are missing in linux things start to fail early. This are the lines that I have used for a complete installation on a fresh Windows Linux Subsystem (Ubuntu) environment:
 ```
 apt-get install libcurl4-openssl-dev
