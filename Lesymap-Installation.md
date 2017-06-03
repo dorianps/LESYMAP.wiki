@@ -43,7 +43,7 @@ sudo R CMD INSTALL LESYMAP
 *****   
 *****   
 ## Installation frustrations
-I am aware that you probably just want to try the package, and those failures during installation are discouraging. Unfortunately, there is no way around. R is a powerful language with thousands of packages available. With power comes responsibility. Packages may depend on specific versions of each-other and may not  Here are some of the errors I have noticed during installation:
+I am aware that you probably just want to try the package, and those failures during installation are discouraging. Unfortunately, there is no way around. R is a powerful language with thousands of packages available. With power comes responsibility. Packages form a dependency structure, and if one is missing the entire structure may required may fall short. Here are e few errors I have noticed from installations in Linux:
 
 #### Installation on a "virgin" Ubuntu machine (WSL).
 In this case the the libcurl library was missing, and R better be the most recent one.
