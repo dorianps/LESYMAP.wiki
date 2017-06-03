@@ -30,7 +30,8 @@ sudo R CMD INSTALL LESYMAP
 *****  
 
 ## METHOD 3: Independent installations:
-First install ANTsR following the instructions on [the official page](https://github.com/stnava/ANTsR), then install LESYMAP:
+First install ANTsR following the instructions on [the official page](https://github.com/stnava/ANTsR).  
+Then install LESYMAP within R:
 ```
 devtools::install_github('dorianps/LESYMAP')
 ```
