@@ -1,6 +1,6 @@
 Lesymap is a small package that needs only 1-2 minutes to install. However, it relies on the ANTsR neuroimaging suite, which takes longer to install.
 
-## Standard installation approach (within R):
+## METHOD 1: Use devtools to install everything without leaving R:
 ```
 # Step 1: get the devtools package
 install.packages('devtools')
@@ -8,7 +8,13 @@ install.packages('devtools')
 devtools::install_github('dorianps/LESYMAP', dependencies = c("Depends", "Imports", "LinkingTo", "Suggests"))
 ```
 *****  
-## Command line approach (in bash):
+## METHOD 2: Install required packages and LESYMAP from command line:
+First install the dependencies in R:
+```
+mylist = c("graphics", "grDevices", "magic", "magrittr", "misc3d", "pixmap", "psych", "rsvd", "stats", "utils", "xgboost")
+install.packages(mylist)
+```
+Then install ANTsR and LESYMAP in command line:
 ```
 sudo apt-get -y install git # Ubuntu command
 sudo apt-get -y install cmake # Ubuntu command
@@ -21,16 +27,26 @@ sudo R CMD INSTALL ANTsRCore
 sudo R CMD INSTALL ANTsR
 sudo R CMD INSTALL LESYMAP
 ```
-Chances are that you are missing one or more of the packages required by ANTsR. If that's the case you can install them manually with `install.package('packagename')`. This is the list of packages currently required by ANTsR:
->  methods, ANTsRCore (>= 0.2), graphics, grDevices, magic, magrittr, psych, rsvd, stats, utils, xgboost
-
 *****  
 
+## METHOD 3: Independent installations:
+First install ANTsR following the instructions on [the official page](https://github.com/stnava/ANTsR), then install LESYMAP:
+```
+devtools::install_github('dorianps/LESYMAP')
+```
+or in command line:
+```
+git clone https://github.com/dorianps/LESYMAP.git
+sudo R CMD INSTALL LESYMAP
+```
+*****   
+*****   
+*****   
 ## Installation frustrations
-I am aware that you probably just want to try the package, and those failures during installation is why you never wanted to become a programmer. Unfortunately, there is no way around. R is a powerful language, with power comes great responsibility. Here are some of the errors I have noticed during installation and how to resolve them:
+I am aware that you probably just want to try the package, and those failures during installation are discouraging. Unfortunately, there is no way around. R is a powerful language with thousands of packages available. With power comes responsibility. Packages may depend on specific versions of each-other and may not  Here are some of the errors I have noticed during installation:
 
-#### Installation on a "virgin" Ubuntu machine.
-When basic libraries are missing in linux things start to fail early. This are the lines that I have used for a complete installation on a fresh Windows Linux Subsystem (Ubuntu) environment:
+#### Installation on a "virgin" Ubuntu machine (WSL).
+In this case the the libcurl library was missing, and R better be the most recent one.
 ```
 apt-get install libcurl4-openssl-dev
 
@@ -45,8 +61,12 @@ install.packages('devtools', repos='http://cloud.r-project.org/')
 devtools::install_github('dorianps/LESYMAP', dependencies = c("Depends", "Imports", "LinkingTo", "Suggests"))
 ```
 
+#### Devtools 'trimws' error
+If your R version is below 3.2, devtools might produce an error about missing function `trimws`. This is because the developers have updated the devtools package for R 3.2 and above, and the for some reason is still being installed on earlier versions. The only workaround I know is to use R 3.2 and above
+
+
 #### Brute force installation.
-The LESYMAP package is nothing but a bunch of files that are included in R when you load the package. This means you can conceptually source the files yourself. You can do this for the R files, which will give you basic functionality. But as you know, LESYMAP requires the ANTsR package. Sourcing the files in R has no value, but you can try it anyway:
+The LESYMAP package is nothing but a bunch of files that are included in R when you load the package. This means you can conceptually source the files yourself. You can do this with the code below to get some basic functionality, but LESYMAP will still require the ANTsR package, and may not work:
 ```
 # Step 1: download the package from github and unzip it.
 # Step 2: source all R files
