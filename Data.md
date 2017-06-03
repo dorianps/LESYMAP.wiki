@@ -5,8 +5,9 @@ The package includes the following data:
 * **Template:** the ch2 template which can be used to overlay the results.
 * **Parcellation:** 403 functional areas and white matter tracts, created by combining three different atlases.
   
-#### Data location
-Paste the following command to find the location on your computer:
+  
+### Data location
+Paste the following lines to find the data folder on your computer:
 ```
 dirname( system.file(file.path('extdata','lesions'), 
 'Subject_001.nii.gz', package='LESYMAP') )
