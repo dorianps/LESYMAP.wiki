@@ -61,7 +61,7 @@ R CMD INSTALL LESYMAP.tar.gz
 ```
 wget -O ITKR.tgz https://github.com/stnava/ITKR/releases/download/latest/ITKR_0.0.1.tgz
 R CMD INSTALL ITKR.tgz
-wget -O ANTsRCore.tgz https://github.com/stnava/ANTsR/releases/download/latest/ANTsR_0.5.4.tgz
+wget -O ANTsRCore.tgz https://github.com/stnava/ANTsRCore/releases/download/latest/ANTsRCore_0.2.tgz
 R CMD INSTALL ANTsRCore.tgz
 wget -O ANTsR.tgz https://github.com/stnava/ANTsR/releases/download/latest/ANTsR_0.5.4.tgz
 R CMD INSTALL ANTsR.tgz
