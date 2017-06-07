@@ -74,7 +74,7 @@ R CMD INSTALL ANTsR.tgz
 wget -O LESYMAP.tar.gz https://github.com/dorianps/LESYMAP/archive/latest.tar.gz
 R CMD INSTALL LESYMAP.tar.gz
 ```
-  
+*****  
   
 ## METHOD 4: Independent installations:
 First install ANTsR following the instructions on [the official page](https://github.com/stnava/ANTsR).
