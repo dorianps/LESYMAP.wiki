@@ -116,7 +116,7 @@ devtools::install_github('dorianps/LESYMAP', dependencies = c("Depends", "Import
 ```
 
 #### Simply sourcing the files.
-The LESYMAP package is nothing but a bunch of files that are read in R when you load the package. This means you can make R read them manually. This is not really useful because LESYMAP needs other packages to run properly, but here is the code to do that if you want to try:
+The LESYMAP package is nothing but a bunch of files that are read in R when you load the package. This means you can make R read them manually. This is not really useful because LESYMAP needs other packages to run properly, but here is the code if you want to try:
 ```
 # Step 1: download the package from github and unzip it.
 # Step 2: source all R files
