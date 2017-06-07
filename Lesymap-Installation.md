@@ -46,7 +46,8 @@ mylist = c("Rcpp", "RcppArmadillo", "graphics", "grDevices",
            "magic", "magrittr", "misc3d", "pixmap",
            "psych", "rsvd", "stats", "utils", 
            "lmPerm", "nparcomp" )
-install.packages(mylist)
+needindx =  ! mylist %in% installed.packages()
+if (any(needindx)) install.packages(mylist[needindx])
 ```
 Then get binaries and install them in command line.  
 Try the commands specific for your OS:
