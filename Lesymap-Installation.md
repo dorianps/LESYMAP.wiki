@@ -1,5 +1,6 @@
 Lesymap needs only 1-2 minutes to install. However, it relies on the ANTsR neuroimaging suite, which may take some effort to install.
-
+  
+  
 ## METHOD 1: Use devtools to install everything without leaving R:
 This will get compile ITKR/ANTsRCore/ANTsR and finally will install LESYMAP. It's a slow process.
 ```
@@ -9,6 +10,8 @@ install.packages('devtools', repos='http://cloud.r-project.org/')
 devtools::install_github('dorianps/LESYMAP', dependencies = c("Depends", "Imports", "LinkingTo", "Suggests"))
 ```
 *****  
+  
+  
 ## METHOD 2: Use command lines to install in two steps:
 First install the dependencies required by ANTsR:
 ```
@@ -33,7 +36,8 @@ sudo R CMD INSTALL ANTsR
 sudo R CMD INSTALL LESYMAP
 ```
 *****  
-
+  
+  
 ## METHOD 3: Use pre-compiled ANTSR binaries:
 *Note, this may install outdated versions.*  
 As usual, first make sure all required packages exist in R:
@@ -68,7 +72,8 @@ R CMD INSTALL ANTsR.tgz
 wget -O LESYMAP.tar.gz https://github.com/dorianps/LESYMAP/archive/latest.tar.gz
 R CMD INSTALL LESYMAP.tar.gz
 ```
-
+  
+  
 ## METHOD 4: Independent installations:
 First install ANTsR following the instructions on [the official page](https://github.com/stnava/ANTsR).
 Those instructions might be more accurate on how to install ANTsR considering all latest changes.  
@@ -81,9 +86,11 @@ or in command line:
 git clone https://github.com/dorianps/LESYMAP.git
 sudo R CMD INSTALL LESYMAP
 ```
+  
 *****   
 *****   
 *****   
+  
 ## Installation frustrations
 R is a powerful language with thousands of packages available, but installing packages in R can sometimes become frustrating. Because packages and R evolve rapidly, there is a high chance that something does not work well. My advise is to work on one of the latest R versions (i.e., >=3.3), this will save you headaches of some packages who think that your R version is too old.  
   
