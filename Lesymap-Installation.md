@@ -1,4 +1,4 @@
-Lesymap needs only 1-2 minutes to install. However, it relies on the ANTsR neuroimaging suite, which may take some effort to install. If you are in a hurry, start with trying METHOD 3.
+Lesymap needs only 1-2 minutes to install. However, it relies on the ANTsR neuroimaging suite, which may take some effort to install. If you are in a hurry, start with trying [METHOD 3](#method-3-use-pre-compiled-antsr-binaries).
   
   
 ## METHOD 1: Use devtools to install everything without leaving R:
