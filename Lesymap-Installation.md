@@ -35,7 +35,7 @@ sudo R CMD INSTALL LESYMAP
 *****  
 
 ## METHOD 3: Use pre-compiled ANTSR binaries:
-*Note, this may install outdated versions.*
+*Note, this may install outdated versions.*  
 As usual, first make sure all required packages exist in R:
 ```
 mylist = c("Rcpp", "RcppArmadillo", "graphics", "grDevices", 
