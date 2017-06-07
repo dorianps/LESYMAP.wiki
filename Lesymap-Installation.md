@@ -1,6 +1,7 @@
-Lesymap needs only 1-2 minutes to install. However, it relies on the ANTsR neuroimaging suite, which takes longer.
+Lesymap needs only 1-2 minutes to install. However, it relies on the ANTsR neuroimaging suite, which may take some effort to install.
 
 ## METHOD 1: Use devtools to install everything without leaving R:
+This will get compile ITKR/ANTsRCore/ANTsR and finally will install LESYMAP. It's a slow process.
 ```
 # Step 1: get the devtools package
 install.packages('devtools', repos='http://cloud.r-project.org/')
@@ -8,12 +9,16 @@ install.packages('devtools', repos='http://cloud.r-project.org/')
 devtools::install_github('dorianps/LESYMAP', dependencies = c("Depends", "Imports", "LinkingTo", "Suggests"))
 ```
 *****  
-## METHOD 2: Install required packages and LESYMAP from command line:
-First install the dependencies in R:
+## METHOD 2: Use command lines to install in two steps:
+First install the dependencies required by ANTsR:
 ```
-mylist = c("graphics", "grDevices", "magic", "magrittr", "misc3d", "pixmap", "psych", "rsvd", "stats", "utils", "xgboost")
+mylist = c("Rcpp", "RcppArmadillo", "graphics", "grDevices", 
+           "magic", "magrittr", "misc3d", "pixmap",
+           "psych", "rsvd", "stats", "utils", 
+           "lmPerm", "nparcomp" )
 install.packages(mylist)
 ```
+
 Then install ANTsR and LESYMAP in command line:
 ```
 sudo apt-get -y install git # Ubuntu command
@@ -29,8 +34,44 @@ sudo R CMD INSTALL LESYMAP
 ```
 *****  
 
-## METHOD 3: Independent installations:
-First install ANTsR following the instructions on [the official page](https://github.com/stnava/ANTsR).  
+## METHOD 3: Use pre-compiled ANTSR binaries:
+*Note, this may install outdated versions.*
+As usual, first make sure all required packages exist in R:
+```
+mylist = c("Rcpp", "RcppArmadillo", "graphics", "grDevices", 
+           "magic", "magrittr", "misc3d", "pixmap",
+           "psych", "rsvd", "stats", "utils", 
+           "lmPerm", "nparcomp" )
+install.packages(mylist)
+```
+Then get binaries and install them in command line.  
+Try the commands specific for your OS:
+#### Linux
+```
+wget -O ITKR.tar.gz https://github.com/stnava/ITKR/releases/download/latest/ITKR_0.0.1_R_x86_64-pc-linux-gnu.tar.gz
+R CMD INSTALL ITKR.tar.gz
+wget -O ANTsRCore.tar.gz https://github.com/stnava/ANTsRCore/releases/download/latest/ANTsRCore_0.2_R_x86_64-pc-linux-gnu.tar.gz
+R CMD INSTALL ANTsRCore.tar.gz
+wget -O ANTsR.tar.gz https://github.com/stnava/ANTsR/releases/download/latest/ANTsR_0.5.4_R_x86_64-pc-linux-gnu.tar.gz
+R CMD INSTALL ANTsR.tar.gz
+wget -O LESYMAP.tar.gz https://github.com/dorianps/LESYMAP/archive/latest.tar.gz
+R CMD INSTALL LESYMAP.tar.gz
+```
+#### OSX
+```
+wget -O ITKR.tgz https://github.com/stnava/ITKR/releases/download/latest/ITKR_0.0.1.tgz
+R CMD INSTALL ITKR.tgz
+wget -O ANTsRCore.tgz https://github.com/stnava/ANTsR/releases/download/latest/ANTsR_0.5.4.tgz
+R CMD INSTALL ANTsRCore.tgz
+wget -O ANTsR.tgz https://github.com/stnava/ANTsR/releases/download/latest/ANTsR_0.5.4.tgz
+R CMD INSTALL ANTsR.tgz
+wget -O LESYMAP.tar.gz https://github.com/dorianps/LESYMAP/archive/latest.tar.gz
+R CMD INSTALL LESYMAP.tar.gz
+```
+
+## METHOD 4: Independent installations:
+First install ANTsR following the instructions on [the official page](https://github.com/stnava/ANTsR).
+Those instructions might be more accurate on how to install ANTsR considering all latest changes.  
 Then install LESYMAP within R:
 ```
 devtools::install_github('dorianps/LESYMAP')
@@ -44,10 +85,13 @@ sudo R CMD INSTALL LESYMAP
 *****   
 *****   
 ## Installation frustrations
-I am aware that those failures during installation are discouraging. R is a powerful language with thousands of packages available. Packages depend from other packages which may fail to install. The best way to resolve problems is to find the first error and understand/fix the reason for the failure. Here are e few instructions on typical errors that I have observed in Linux:
-
-#### Installation on a "virgin" Ubuntu machine (WSL).
-In this case the the libcurl library was missing, and R needed to be the most recent one:
+R is a powerful language with thousands of packages available, but installing packages in R can sometimes become frustrating. Because packages and R evolve rapidly, there is a high chance that something does not work well. My advise is to work on one of the latest R versions (i.e., >=3.3), this will save you headaches of some packages who think that your R version is too old.  
+  
+The best way to resolve problems is to look for the error, starting from the first one, and attempt to fix it. If a package could not be installed try it again manually with `install.packages('packageNAME')`. Often packages have github pages, and you can get their fixed/latest versions with `devtools::install_github('user/packageName')`. 
+  
+  
+#### Here is a typical install on a fresh Ubuntu inside Windows Linux Subsystem. 
+In this case the the libcurl library was missing, and R needed to be the most recent one. These are the lines I used to make things work:
 ```
 apt-get install libcurl4-openssl-dev
 
@@ -62,12 +106,8 @@ install.packages('devtools', repos='http://cloud.r-project.org/')
 devtools::install_github('dorianps/LESYMAP', dependencies = c("Depends", "Imports", "LinkingTo", "Suggests"))
 ```
 
-#### Devtools 'trimws' error
-If your R version is below 3.2, devtools might produce an error about missing function `trimws`. This is because the developers have updated the devtools package for R 3.2 and above, and the for some reason is still being installed on earlier versions. The only workaround I know is to use R 3.2 and above
-
-
 #### Simply sourcing the files.
-The LESYMAP package is nothing but a bunch of files that are included in R when you load the package. This means you can conceptually source the files yourself. You can do this with the code below to get some basic functionality, but LESYMAP will still require the ANTsR package, and may not work:
+The LESYMAP package is nothing but a bunch of files that are read in R when you load the package. This means you can make R read them manually. This is not really useful because LESYMAP needs other packages to run properly, but here is the code to do that if you want to try:
 ```
 # Step 1: download the package from github and unzip it.
 # Step 2: source all R files
@@ -77,4 +117,4 @@ for (myf in Sys.glob('/path/to/LESYMAP/src/*.cpp')) Rcpp::sourceCpp(myf) # compi
 
 *****  
 
-If nothing of these work, you should look online for the specific error produced and try to fix it. You can also post an issue [here](https://github.com/dorianps/LESYMAP/issues), or on the [ANTsR issues page](https://github.com/stnava/ANTsR/issues).
+If nothing of these work, and you tried other solutions online, you can post an issue [here](https://github.com/dorianps/LESYMAP/issues), or on the [ANTsR issues page](https://github.com/stnava/ANTsR/issues). When you post an issue include as much detail as possible, don't hesitate to post the long logs from the installation process.
