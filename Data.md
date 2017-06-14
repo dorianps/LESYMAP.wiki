@@ -8,8 +8,7 @@ The package includes the following data:
   
   
 ### Data location
-Paste the following lines to find the data folder on your computer:
+To find the location of the data in your computer, paste the following lines in R:
 ```
-dirname( system.file(file.path('extdata','lesions'), 
-'Subject_001.nii.gz', package='LESYMAP') )
+file.path(find.package('LESYMAP'), 'extdata')
 ```
