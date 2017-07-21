@@ -60,7 +60,7 @@ wget -O ANTsRCore.tar.gz https://github.com/stnava/ANTsRCore/releases/download/v
 R CMD INSTALL ANTsRCore.tar.gz
 wget -O ANTsR.tar.gz https://github.com/stnava/ANTsR/releases/download/latest/ANTsR_0.6_R_x86_64-pc-linux-gnu.tar.gz
 R CMD INSTALL ANTsR.tar.gz
-wget -O LESYMAP.tar.gz https://github.com/dorianps/LESYMAP/archive/latest.tar.gz
+wget -O LESYMAP.tar.gz https://github.com/dorianps/LESYMAP/archive/master.zip
 R CMD INSTALL LESYMAP.tar.gz
 ```
 #### OSX
@@ -71,7 +71,7 @@ wget -O ANTsRCore.tgz https://github.com/stnava/ANTsRCore/releases/download/v0.3
 R CMD INSTALL ANTsRCore.tgz
 wget -O ANTsR.tgz https://github.com/stnava/ANTsR/releases/download/latest/ANTsR_0.6.tgz
 R CMD INSTALL ANTsR.tgz
-wget -O LESYMAP.tar.gz https://github.com/dorianps/LESYMAP/archive/latest.tar.gz
+wget -O LESYMAP.tar.gz https://github.com/dorianps/LESYMAP/archive/master.zip
 R CMD INSTALL LESYMAP.tar.gz
 ```
 *****  
