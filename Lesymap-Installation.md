@@ -54,22 +54,22 @@ Then get binaries and install them in command line.
 Try the commands specific for your OS:
 #### Linux
 ```
-wget -O ITKR.tar.gz https://github.com/stnava/ITKR/releases/download/latest/ITKR_0.0.1_R_x86_64-pc-linux-gnu.tar.gz
+wget -O ITKR.tar.gz https://github.com/stnava/ITKR/releases/download/latest/ITKR_0.4.12_R_x86_64-pc-linux-gnu.tar.gz
 R CMD INSTALL ITKR.tar.gz
-wget -O ANTsRCore.tar.gz https://github.com/stnava/ANTsRCore/releases/download/latest/ANTsRCore_0.2_R_x86_64-pc-linux-gnu.tar.gz
+wget -O ANTsRCore.tar.gz https://github.com/stnava/ANTsRCore/releases/download/v0.3.7.4.9999/ANTsRCore_0.3.7.4_R_x86_64-pc-linux-gnu.tar.gz
 R CMD INSTALL ANTsRCore.tar.gz
-wget -O ANTsR.tar.gz https://github.com/stnava/ANTsR/releases/download/latest/ANTsR_0.5.4_R_x86_64-pc-linux-gnu.tar.gz
+wget -O ANTsR.tar.gz https://github.com/stnava/ANTsR/releases/download/latest/ANTsR_0.6_R_x86_64-pc-linux-gnu.tar.gz
 R CMD INSTALL ANTsR.tar.gz
 wget -O LESYMAP.tar.gz https://github.com/dorianps/LESYMAP/archive/latest.tar.gz
 R CMD INSTALL LESYMAP.tar.gz
 ```
 #### OSX
 ```
-wget -O ITKR.tgz https://github.com/stnava/ITKR/releases/download/latest/ITKR_0.0.1.tgz
+wget -O ITKR.tgz https://github.com/stnava/ITKR/releases/download/latest/ITKR_0.4.12.tgz
 R CMD INSTALL ITKR.tgz
-wget -O ANTsRCore.tgz https://github.com/stnava/ANTsRCore/releases/download/latest/ANTsRCore_0.2.tgz
+wget -O ANTsRCore.tgz https://github.com/stnava/ANTsRCore/releases/download/v0.3.7.4.9999/ANTsRCore_0.3.7.4.tgz
 R CMD INSTALL ANTsRCore.tgz
-wget -O ANTsR.tgz https://github.com/stnava/ANTsR/releases/download/latest/ANTsR_0.5.4.tgz
+wget -O ANTsR.tgz https://github.com/stnava/ANTsR/releases/download/latest/ANTsR_0.6.tgz
 R CMD INSTALL ANTsR.tgz
 wget -O LESYMAP.tar.gz https://github.com/dorianps/LESYMAP/archive/latest.tar.gz
 R CMD INSTALL LESYMAP.tar.gz
