@@ -1,5 +1,3 @@
-[Home](https://github.com/dorianps/LESYMAP/wiki)  
-  
 [Videos](https://github.com/dorianps/LESYMAP/wiki/Videos)  
   
 [Installing LESYMAP](https://github.com/dorianps/LESYMAP/wiki/Lesymap-Installation)  
