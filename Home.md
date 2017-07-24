@@ -1,3 +1,5 @@
+[What is lesion to symptom mapping](https://github.com/dorianps/LESYMAP/wiki/What-is-lesion-to-symptom-mapping)  
+  
 [Videos](https://github.com/dorianps/LESYMAP/wiki/Videos)  
   
 [Installing LESYMAP](https://github.com/dorianps/LESYMAP/wiki/Lesymap-Installation)  
