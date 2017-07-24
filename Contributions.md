@@ -5,4 +5,4 @@ Developer and maintainer of the LESYMAP package.
 Creator of the sparse canonical correlation routines.
 
 #### Pathi Sarthak
-Helped with troubleshooting of C++ code during development.
+Advised on C++ compiled routines.
