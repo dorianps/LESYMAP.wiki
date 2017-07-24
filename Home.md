@@ -8,4 +8,6 @@
   
 [Understanding permutations](https://github.com/dorianps/LESYMAP/wiki/Understanding-permutations)  
   
-[Known limitations](https://github.com/dorianps/LESYMAP/wiki/Known-Limitations)
+[Known limitations](https://github.com/dorianps/LESYMAP/wiki/Known-Limitations)  
+  
+[Contributions](https://github.com/dorianps/LESYMAP/wiki/Contributions)
