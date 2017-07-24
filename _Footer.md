@@ -1,1 +1,1 @@
-[LESYMAP](https://github.com/dorianps/LESYMAP)
+[Wiki Homepage](https://github.com/dorianps/LESYMAP/wiki)
