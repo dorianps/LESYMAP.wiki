@@ -1,5 +1,3 @@
-Welcome to the LESYMAP wiki!
-
 [Home](https://github.com/dorianps/LESYMAP/wiki)  
   
 [Videos](https://github.com/dorianps/LESYMAP/wiki/Videos)  
