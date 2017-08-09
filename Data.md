@@ -8,7 +8,7 @@ The package includes the following data:
   
   
 ### Data location
-To find the location of the data in your computer, paste the following code in R:
+To find the location of the data in your computer, paste this line in R:
 ```
 file.path(find.package('LESYMAP'), 'extdata')
 ```
