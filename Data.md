@@ -12,3 +12,7 @@ To find the location of the data in your computer, paste this line in R:
 ```
 file.path(find.package('LESYMAP'), 'extdata')
 ```
+Online the data are located here:
+```
+https://github.com/dorianps/LESYMAP/tree/master/inst/extdata
+```
