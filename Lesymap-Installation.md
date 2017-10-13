@@ -60,8 +60,8 @@ wget -O ANTsRCore.tar.gz https://github.com/ANTsX/ANTsRCore/releases/download/v0
 R CMD INSTALL ANTsRCore.tar.gz
 wget -O ANTsR.tar.gz https://github.com/ANTsX/ANTsR/releases/download/latest/ANTsR_0.6.1_R_x86_64-pc-linux-gnu.tar.gz
 R CMD INSTALL ANTsR.tar.gz
-wget -O LESYMAP.tar.gz https://github.com/dorianps/LESYMAP/archive/master.zip
-R CMD INSTALL LESYMAP.tar.gz
+git clone https://github.com/dorianps/LESYMAP.git
+R CMD INSTALL LESYMAP
 ```
 *****  
   
