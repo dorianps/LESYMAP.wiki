@@ -2,7 +2,7 @@ The package includes the following data:
   
 * **Lesions:** 131 real lesion maps in Nifti format (courtesy of the Moss Rehabilitation Institute, thanks to Myrna Schwartz, Laurel Buxbaum, Erica Middleton). Lesions are derived either from MRI or from CT through manual segmentation under the supervision of a neurologist with 30 years of experience (H. Branch Coslett)
 * **Behavior:** a vector of 131 simulated behavioral scores. These scores are not real, they are simulated from area 101 of the parcellation template. 
-* **Template:** the ch2 template which can be used to overlay the results.
+* **Template:** the ch2 template which can be used to overlay the results of provided data. A more generic, better, template is added since v0.0.0.9004, the MNI152_ICBM2009c. This template can be used for your future studies, and is used by default as reference when you use `registerLesionToTemplate()`. Note, the ch2 (aka Cholin27) and the MNI152 are both considered MNI templates, but they do not overlap well with each other. Don't get fooled by the term "MNI" which labels both templates in the literature.
 * **Parcellation:** 403 functional areas and white matter tracts, created by combining three different atlases.
   
   
