@@ -24,7 +24,8 @@ All you need is the filenames of the anatomical and lesion images for a single s
 anatomical = '/mnt/c/User/dp/Desktop/Subject1_anat.nii.gz'
 lesion = '/mnt/c/User/dp/Desktop/Subject1_les.nii.gz'
 newles = registerLesionToTemplate(anatomical, lesion, outprefix = '/mnt/c/User/dp/Desktop/Subj1onTemplate_')
-# the optional output prefix specifies where to save all transformations and registered files
+# if you specify 'outprefix' it will save all outputs
+# otherwise you can use the variable 'newles' to get the results
 ```
   
 For more detailed deocumentation type:
