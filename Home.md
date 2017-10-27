@@ -4,6 +4,8 @@
   
 [Installing LESYMAP](https://github.com/dorianps/LESYMAP/wiki/Lesymap-Installation)  
   
+[Registering lesion in template space](https://github.com/dorianps/LESYMAP/wiki/Registering-lesions-in-template-space)
+  
 [Provided data](https://github.com/dorianps/LESYMAP/wiki/Data)  
   
 [Understanding permutations](https://github.com/dorianps/LESYMAP/wiki/Understanding-permutations)  
@@ -11,3 +13,5 @@
 [Known limitations](https://github.com/dorianps/LESYMAP/wiki/Known-Limitations)  
   
 [Contributions](https://github.com/dorianps/LESYMAP/wiki/Contributions)
+
+[Home](https://github.com/dorianps/LESYMAP/wiki)  
