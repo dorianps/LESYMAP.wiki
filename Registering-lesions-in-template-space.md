@@ -28,7 +28,7 @@ newles = registerLesionToTemplate(anatomical, lesion, outprefix = '/mnt/c/User/d
 # otherwise you can use the variable 'newles' to get the results
 ```
   
-For more detailed deocumentation type:
+For more detailed documentation type:
 ```
 ?registerLesionToTemplate
 ```
