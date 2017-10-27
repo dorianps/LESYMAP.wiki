@@ -23,10 +23,10 @@ All you need to do is provide the antsImage or filename of the anatomical and le
 anatomical = '/mnt/c/User/dp/Desktop/Subject1_anat.nii.gz'
 lesion = '/mnt/c/User/dp/Desktop/Subject1_les.nii.gz'
 newles = registerLesionToTemplate(anatomical, lesion, outprefix = '/mnt/c/User/dp/Desktop/Subj1onTemplate_')
-# the optional output prefix specifies where to all transformations and registered files
+# the optional output prefix specifies where to save all transformations and registered files
 ```
   
-For more details on the inputs and outputs of the function type:
+For more detailed deocumentation type:
 ```
 ?registerLesionToTemplate
 ```
