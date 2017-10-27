@@ -14,4 +14,19 @@ Whether you use your own template or the one provided in LESYMAP, the steps `reg
 5. Register the anatomical to the template anatomical.
 6. Apply the registration to the lesion map, and obtain the lesion in template space.
 
-The above steps have specific parameters and details that is not worth going into. Also, the steps might be updated or changed in the future, without updating this page. The exact details of the pipeline can be found in the [R code of the registerLesionToTemplate function](https://github.com/dorianps/LESYMAP/blob/master/R/registerLesionToTemplate.R).
+The above steps have specific parameters and details that is not worth going into. Also, the `registerLesionToTemplate` function might be updated in the future without updating this wiki page. You can read the [R code of the registerLesionToTemplate function](https://github.com/dorianps/LESYMAP/blob/master/R/registerLesionToTemplate.R) for more details.
+
+### How do I run this function?
+All you need to do is provide the antsImage or filename of the anatomical and lesion images. For example:
+
+```
+anatomical = '/mnt/c/User/dp/Desktop/Subject1_anat.nii.gz'
+lesion = '/mnt/c/User/dp/Desktop/Subject1_les.nii.gz'
+newles = registerLesionToTemplate(anatomical, lesion, outprefix = '/mnt/c/User/dp/Desktop/Subj1onTemplate_')
+# the optional output prefix specifies where to all transformations and registered files
+```
+  
+For more details on the inputs and outputs of the function type:
+```
+?registerLesionToTemplate
+```
