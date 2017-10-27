@@ -6,7 +6,8 @@ Typically, you need data from a group of patients with brain lesions (i.e. strok
 ### I have lesion maps and cognitive scores, can I perform LSM?
 No. Before you run the analysis you need to bring all the lesions in the same template space. If you don't do this, you cannot be sure that a voxel corresponds to the same brain area in every patient. Brain shapes differ a lot, and the scanner assigns each brain in a virtual space that may not overlap at all between patients. Thus, you need to register the brains of all patients together in a template space.
   
-Since v0.0.0.9004, LESYMAP includes `registerLesionToTemplate`, a tool that can run template registrations for you. You can read the [registerLesionToTemplate wiki page](https://github.com/dorianps/LESYMAP/wiki/Registering-lesions-in-template-space) to understand how the registration pipeline.
+Since v0.0.0.9004, LESYMAP includes `registerLesionToTemplate`, a tool that can run template registrations for you. You can read the 
+[Registering lesions in template space](https://github.com/dorianps/LESYMAP/wiki/Registering-lesions-in-template-space) wiki page to understand the registration pipeline.
   
 
   
