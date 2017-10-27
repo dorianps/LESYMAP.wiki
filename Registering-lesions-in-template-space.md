@@ -13,7 +13,7 @@ Whether you use your own template or the one provided in LESYMAP, the steps perf
 4. (optional and recommended) Skull stripping to keep a brain-only anatomical.
 5. Compute the registration mask in subject space, and remove the lesion area.
 6. Register the anatomical to the template anatomical.
-7. Apply the registration to the lesion map, and obtain the lesion in template space.
+7. Use the transformation matrices to bring the lesion in template space.
 
 The above steps have specific parameters and details that is not worth going into. Also, the `registerLesionToTemplate` function might be updated in the future without updating this wiki page. You can read the [R code of the registerLesionToTemplate function](https://github.com/dorianps/LESYMAP/blob/master/R/registerLesionToTemplate.R) for more details.
 
