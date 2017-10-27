@@ -4,7 +4,7 @@
   
 [Installing LESYMAP](https://github.com/dorianps/LESYMAP/wiki/Lesymap-Installation)  
   
-[Registering lesion in template space](https://github.com/dorianps/LESYMAP/wiki/Registering-lesions-in-template-space)
+[Registering lesions in template space](https://github.com/dorianps/LESYMAP/wiki/Registering-lesions-in-template-space)
   
 [Provided data](https://github.com/dorianps/LESYMAP/wiki/Data)  
   
