@@ -6,7 +6,7 @@ This is a two step process.
 
 Since version 0.0.0.9004, LESYMAP does all the above for you in a new function called `registerLesionToTemplate`. You can specify your own template, but you don't need to. By default, LESYMAP will use the integrated MNI152 ICBM 2009c template. We have checked the quality of this template and added an additional no-face mask to enhance the quality of the registrations.
 
-Whether you use your own template or the one provided in LESYMAP, the steps `registerLesionToTemplate` performs can be summerized as:  
+Whether you use your own template or the one provided in LESYMAP, the steps performed in `registerLesionToTemplate` can be summarized as:  
 1. Binarize the lesion mask to 0/1 values (in case your mask has values of 255)
 2. Assure the anatomical and lesion images are in same space/orientation/resolution/etc.
 3. Truncate outlier intensities, bias correct, and denoise, the anatomical image.
