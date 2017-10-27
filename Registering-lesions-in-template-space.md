@@ -15,7 +15,7 @@ Whether you use your own template or the one provided in LESYMAP, the steps perf
 6. Register the anatomical to the template anatomical.
 7. Use the transformation matrices to bring the lesion in template space.
 
-The above steps have specific parameters and details that is not worth going into. Also, the `registerLesionToTemplate` function might be updated in the future without updating this wiki page. You can read the [R code of the registerLesionToTemplate function](https://github.com/dorianps/LESYMAP/blob/master/R/registerLesionToTemplate.R) for more details.
+The above steps have specific parameters and details that are beyond the scope of this wiki. The `registerLesionToTemplate` function might be updated in the future and the steps might slightly differ. You can find the current code of the function [here](https://github.com/dorianps/LESYMAP/blob/master/R/registerLesionToTemplate.R).
 
 ### How do I run this function?
 All you need to do is provide the antsImage or filename of the anatomical and lesion images. For example:
