@@ -14,4 +14,3 @@
   
 [Contributions](https://github.com/dorianps/LESYMAP/wiki/Contributions)
 
-[Home](https://github.com/dorianps/LESYMAP/wiki)  
