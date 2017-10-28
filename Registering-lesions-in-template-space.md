@@ -24,6 +24,7 @@ For more detailed documentation type:
 ?registerLesionToTemplate
 ```
   
+  
 ### What does `registerLesionToTemplate` do? 
 Whether you use your own template or the one provided in LESYMAP, the steps performed in `registerLesionToTemplate` can be summarized as:  
 1. Assure the anatomical and lesion images are in same space/orientation/resolution/etc.
