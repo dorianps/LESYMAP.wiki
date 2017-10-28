@@ -16,7 +16,10 @@ Whether you use your own template or the one provided in LESYMAP, the steps perf
 7. Use the transformation matrices to bring the lesion in template space.
 
 The above steps have specific parameters and details that are beyond the scope of this wiki. The `registerLesionToTemplate` function might be updated again in future LESYMAP versions. You can find the current function [here](https://github.com/dorianps/LESYMAP/blob/master/R/registerLesionToTemplate.R).
-
+  
+### Quality inspection
+Image registration is not a magic process that works in every situation. Things may go wrong, and, unless you check the data, you cannot be sure that it worked. The best way to check whether the registration worked is to open the template and overlay the subject's image in template space. You should see that most of the gyri are well matched between the two images. The ventricles should be as similar as possible. You can also overlay the lesion in template space to make sure is neither out of the brain not bleeding in the ventricles. Data quality inspection is one of the most important steps of any study, and is the only way to be sure that results are not contaminated by any process. Remember, everything can go wrong, including a bug in the image processing software (LESYMAP or ANTsR).
+  
 ### How do I run this function?
 All you need is the filenames of the anatomical and lesion images for a single subject. Here is an example:
 
@@ -27,6 +30,8 @@ newles = registerLesionToTemplate(anatomical, lesion, outprefix = '/mnt/c/User/d
 # if you specify 'outprefix' it will save all outputs
 # otherwise you can use the variable 'newles' to get the results
 ```
+  
+If you don't specify a template, the provided MNI template will be used (MNI152 ICBM 2009c). The template is located together with the other data [on your computer](https://github.com/dorianps/LESYMAP/wiki/Data).  
   
 For more detailed documentation type:
 ```
