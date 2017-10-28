@@ -13,8 +13,6 @@ All you need is the filenames of the anatomical and lesion images for a single s
 anatomical = '/mnt/c/User/dp/Desktop/Subject1_anat.nii.gz'
 lesion = '/mnt/c/User/dp/Desktop/Subject1_les.nii.gz'
 newles = registerLesionToTemplate(anatomical, lesion, outprefix = '/mnt/c/User/dp/Desktop/Subj1onTemplate_')
-# if you specify 'outprefix' it will save all outputs
-# otherwise you can use the variable 'newles' to get the results
 ```
   
 If you don't specify a template, the provided MNI template will be used (MNI152 ICBM 2009c). The template is located together with the other data [on your computer](https://github.com/dorianps/LESYMAP/wiki/Data).  
