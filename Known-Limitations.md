@@ -3,4 +3,4 @@ Voxels are used to split behavioral scores in two groups. If one of the groups (
 We may implement fast compiled permutations in later releases.
   
 #### Difference with MRIcron's NPM approach
-When performing permutation based multiple comparison correction with Brunner-Munzel tests, LESYMAP tracks the statistical score, while NPM might track the zscores. Typically the top BM score is also the top zscore, but this is not guaranteed because zscores depend on degrees of freedom, and DOF change from voxel to voxel. We have not seen any major discrepancy between NPM and LESYMAP results of Brunner-Munzel tests, but is worth knowing this potential discrepancy in the approach. 
+When performing permutation based multiple comparison correction with Brunner-Munzel tests, LESYMAP tracks the statistical score, while NPM tracks zscores. Typically the top BM score is also the top zscore, but this is not always guaranteed; zscores depend on degrees of freedom and DOF change from voxel to voxel. We have not seen any major discrepancy between NPM and LESYMAP results of Brunner-Munzel tests, but is worth knowing this potential discrepancy in the approach. 
