@@ -1,3 +1,6 @@
 #### Slow permutations of Brunner Munzel tests for small groups
 Voxels are used to split behavioral scores in two groups. If one of the groups (i.e., lesioned) has less than N=9, the Brunner Munzel tests are not valid and require permutation based thresholding (see [Medina 2010](https://www.ncbi.nlm.nih.gov/pubmed/19766664)). Currently, our fast method (BMfast) is not enabled to run permutations itself. This means that if your sample is N<90, you may be forced to use the slower "BM" method because there will be voxels affected in less then 9 subjects (with a a default minSubjectPerVoxel='10%'). LESYMAP will automatically tell you if you need to use the slow BM method.  
 We may implement fast compiled permutations in later releases.
+  
+#### Difference with MRIcron's NPM approach
+When performing permutation based multiple comparison correction with Brunner-Munzel tests, LESYMAP tracks the statistical score, while NPM might track the zscores. Typically the top BM score is also the top zscore, but this is not guaranteed because zscores depend on degrees of freedom, and DOF change from voxel to voxel. We have not seen any major discrepancy between NPM and LESYMAP results of Brunner-Munzel tests, but is worth knowing this potential discrepancy in the approach. 
