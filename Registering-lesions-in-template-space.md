@@ -33,7 +33,7 @@ Whether you use your own template or the one provided in LESYMAP, the steps are 
 6. Register the anatomical to the template anatomical.
 7. Use the transformation matrices to bring the lesion in template space.
 
-These steps have specific parameters. Their explanation is beyond the scope of this wiki. The parameters may also change in future LESYMAP versions. The current function code is [here](https://github.com/dorianps/LESYMAP/blob/master/R/registerLesionToTemplate.R).
+These steps have specific parameters, but their explanation would take too long. The parameters may also change in future LESYMAP versions. The current function code is [here](https://github.com/dorianps/LESYMAP/blob/master/R/registerLesionToTemplate.R).
   
 ### Quality inspection
 Image registration is not a magic process that works in every situation. Things may go wrong, and, unless you check the data, you cannot be sure that it worked. The best way to check whether the registration worked is to open the template and overlay the subject's image in template space. You should see that most of the gyri are well matched between the two images. The ventricles should be as similar as possible. You can also overlay the lesion in template space to make sure it's neither out of the brain nor bleeding into the ventricles. Data quality inspection is one of the most important steps of any study, and is the only way to be sure that results are not contaminated by image processing errors. Even respectable imaging software might give wrong results, it's up to you to seal the quality of the study.
