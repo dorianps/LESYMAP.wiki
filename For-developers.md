@@ -31,3 +31,13 @@ lsm_RFs <- function(lesmat, behavior) {
   return(output
 }
 ```
+
+#### The importance of documentation
+The first rule to consider is that someone else will need to read your code when there is doubt that there is a bug. For this reason, your variables should have meaningful names when possible. For example, a variable name `statistic` is meaningful, while a variable name `krstat2` is not.  
+  
+The second rule to consider is the addition of comments in the code. It is always helpful to read in plain English what you are trying to do in a section, than figuring that out from your code. Something like this would be helpful:
+```
+# checking for potential infinite values,
+# and throwing an error if found
+if (any(is.inf(statistic))) error('Infite values found in statistics, something might be wrong`)
+```
