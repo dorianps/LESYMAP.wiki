@@ -2,7 +2,7 @@ Lesymap needs only 1-2 minutes to install. However, it relies on the ANTsR neuro
   
   
 ## METHOD 1: Use devtools to install everything without leaving R:
-This will get compile ITKR/ANTsRCore/ANTsR and finally will install LESYMAP. It's a slow process.
+This will install ITKR/ANTsRCore/ANTsR and finally will install LESYMAP. It's a slow process.
 ```
 # Step 1: get the devtools package
 install.packages('devtools', repos='http://cloud.r-project.org/')
