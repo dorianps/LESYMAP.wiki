@@ -1,12 +1,33 @@
-The LESYMAP package is completely open source. You can write your own functions which can be integrated in LESYMAP for the public. All you need to know is the R language. Before attempting any change or addition, it is worth knowing the general structure of LESYMAP.
+The LESYMAP package is completely open source. You can write your own functions, integrate them in LESYMAP, and push your changes in Github. All you need to know is the R language and how the LESYMAP package is organized.
+
+##### Before you start
+We would greatly appreciate contributions from the community. To provide your solutions, bug fixes, or new functions in LESYMAP, you need to create Github pull requests. If you have never used Github before, you may need to familiarize yourself a bit, but is typically a quick learning curve.  
 
 #### LESYMAP structure
 All LESYMAP functions can be classified in three main components.
 * The `lesymap.R` file is the generic input-output function that takes your data, runs appropriate checks, transforms the images into a matrix of voxels, submits the matrix and behavioral scores to one of the `lsm_*` functions, and puts back the results in images. `lesymap.R` is the central interface of the user with the software, and is the central point that uses most tools in in LESYMAP. The output of `lesymap.R` is a list with an added attribute `lesymap`, which marks it a special type of object that some functions can recognize. In practice, though, is just a simple list object that contains all the outputs and the details of your analysis.  
+  
 Typically you will not need to edit or change `lesymap.R` itself, unless you notice a bug that you know how to fix.
 * The `lsm_*.R` files are the statistical engines of LESYMAP. Typically, each `lsm_*` function takes a matrix of voxels (often called `lesmat` in the code) and a vector of behavioral scores, and performs a specific analysis. The output of `lsm_*` is a list that contains at least two vectors: `statistic` (the score) and `pvalue` (the probability). Normally, these vectors are passed back to `lesymap.R`, which simply puts them projects them back into images. The output of `lsm_*` functions may contain other objects, like `zscore`, `FWEthreshold`, etc. It can also contain a single character note, like `output$MyNote = 'The function did not converge'`. Most of these additional objects will be saved in the text file when you have the LESYMAP output.  
-If you want to add a new type of analysis in LESYMAP, you can create a new `lsm_*` function (e.g., `lsm_SVR`), which takes the voxel matrix and behavioral score(s) and returns back a list with `statistic` and `pvalue`. Your method may not produce p-values, but you still have to return a `pvalue` vector (with whatever values). The vectors returned by `lsm_*` functions (i.e., `statistic`, `pvalue`, etc.) must be of the same length as the number of columns in the voxel matrix, because each voxel must have an entry to put back in the image.  
+If you want to add a new type of analysis in LESYMAP, you can create a new `lsm_*` function (e.g., `lsm_SVR`), which takes the voxel matrix and behavioral score(s) and returns back a list with `statistic` and `pvalue`. Your method may not produce p-values, but you still have to return a `pvalue` vector (with whatever values). This is perfectly fine as some of the existing `lsm_*` functions actually return dummy p-values (see `lsm_sccan`).
+  
+The vectors returned by `lsm_*` functions (i.e., `statistic`, `pvalue`, etc.) must be of the same length as the number of columns in the voxel matrix, because each voxel must have an entry to put back in the image.  
+  
 The existing `lsm_*` functions are not necessarily self-standing, they often rely on other functions that actually perform the analysis. For example `lsm_regresfast` calls internally `regresfast`, which is the fast C++ compiled analysis engine. Wrapping C++ functions with a `lsm_*` function is necessary because there are several checks and post-processing steps which are better off performed in R than in C++.  
+  
 Important, the `lsm_*` functions contain several arguments that you will not see listed as options in the main `lesymap` function. However, you can pass those arguments directly to lesymap, and lesymap will pass it to the `lsm_*` function. For example: `lesymap(lesions, behavior, method='regresfast', covariates=cbind(age,gender))`. In this above example `covariates` is not a lesymap argument, but you can still use it, and lesymap will pass it on to `lsm_regresfast`.  
   
 * The helper functions. LESYMAP contains other functions that are not essential but helpful to support the processing pipeline. For example `getUniqueLesionPatches` computes unique voxels and prepares the data that can be used by `lesymap.R` and `lsm_*`. Similarly `print.lesymap` prints the results of a `lesymap` object in the console. The `registerLesionToTemplate` is currently a function with is never called from `lesymap.R` but can be used as a standalone tool to register lesion maps in template space.
+
+#### A practical example
+Let's suppose you want to add a new function to perform lesion-to-symptom mapping with random forests. First, you can create a file (and function called `lsm_RFs`). In it, you can define the function that will take the behavior vector and the voxel matrix, and will output `statistic` and `pvalue`. I.e., something like:
+```
+lsm_RFs <- function(lesmat, behavior) {
+  # your analysis here
+  output = list()
+  output$statistic = yourstats
+  output$pvalue = yourpvalues
+
+  return(output
+}
+```
