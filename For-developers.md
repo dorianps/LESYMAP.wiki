@@ -20,7 +20,10 @@ Important, the `lsm_*` functions contain several arguments that you will not see
 Let's suppose you want to add a new function to perform lesion-to-symptom mapping with random forests. First, you can create a file (and function called `lsm_RFs`). In it, you can define the function that will take the behavior vector and the voxel matrix, and will output `statistic` and `pvalue`. I.e., something like:
 ```
 lsm_RFs <- function(lesmat, behavior) {
+
   # your analysis here
+
+
   output = list()
   output$statistic = yourstats
   output$pvalue = yourpvalues
@@ -70,7 +73,10 @@ The third and last rule is that you have to add a big documentation header to yo
 #'
 #' @export
 lsm_RFs <- function(lesmat, behavior) {
+
   # your analysis here
+
+
   output = list()
   output$statistic = yourstats
   output$pvalue = yourpvalues
