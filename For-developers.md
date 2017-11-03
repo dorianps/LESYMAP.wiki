@@ -84,3 +84,5 @@ lsm_RFs <- function(lesmat, behavior) {
   return(output)
 }
 ```
+
+That's it, feel free to open a github issue if you embark in the endeavor of helping out with LESYMAP development.
