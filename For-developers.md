@@ -3,7 +3,7 @@ The LESYMAP package is completely open source. You can write your own functions,
 ##### Before you start
 To provide your solutions, bug fixes, or new functions in LESYMAP, you need to create Github pull requests. If you have never used Github before, you may need to familiarize yourself a bit, but is typically a quick learning curve.  
 
-#### LESYMAP structure
+#### The LESYMAP structure
 All LESYMAP functions can be classified in three main components.
 * The `lesymap.R` file is the generic input-output function that takes your data, runs appropriate checks, transforms the images into a matrix of voxels, submits the matrix and behavioral scores to one of the `lsm_*` functions, and puts back the results in images. `lesymap.R` is the central interface of the user with the software, and is the central point that uses most tools in in LESYMAP. The output of `lesymap.R` is a list with an added attribute `lesymap`, which marks it a special type of object that some functions can recognize. In practice, though, is just a simple list object that contains all the outputs and the details of your analysis.  
 Typically you will not need to edit or change `lesymap.R` itself, unless you notice a bug that you know how to fix.
