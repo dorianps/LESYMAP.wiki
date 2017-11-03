@@ -12,5 +12,7 @@
   
 [Known limitations](https://github.com/dorianps/LESYMAP/wiki/Known-Limitations)  
   
+[For developers](https://github.com/dorianps/LESYMAP/wiki/For-developers)  
+  
 [Credits](https://github.com/dorianps/LESYMAP/wiki/Contributions)
 
