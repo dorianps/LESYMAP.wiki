@@ -6,5 +6,5 @@
 [Provided data](https://github.com/dorianps/LESYMAP/wiki/Data)  
 [Understanding permutations](https://github.com/dorianps/LESYMAP/wiki/Understanding-permutations)  
 [Known limitations](https://github.com/dorianps/LESYMAP/wiki/Known-Limitations)  
-[For developers](https://github.com/dorianps/LESYMAP/wiki/For-developers)
+[For developers](https://github.com/dorianps/LESYMAP/wiki/For-developers)  
 [Credits](https://github.com/dorianps/LESYMAP/wiki/Contributions)
