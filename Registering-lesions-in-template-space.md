@@ -15,7 +15,7 @@ lesion = '/mnt/c/User/dp/Desktop/Subject1_les.nii.gz'
 newles = registerLesionToTemplate(anatomical, lesion, outprefix = '/mnt/c/User/dp/Desktop/Subj1onTemplate_')
 ```
   
-If you don't specify a template, the provided MNI template will be used (MNI152 ICBM 2009c). The template is located together with the other data [on your computer](https://github.com/dorianps/LESYMAP/wiki/Data).  
+If you don't specify a template, the provided MNI template will be used (MNI152 ICBM 2009c). The template is installed with the LESYMAP package [on your computer](https://github.com/dorianps/LESYMAP/wiki/Data).  
   
 For more detailed documentation type:
 ```
