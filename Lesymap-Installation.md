@@ -7,7 +7,7 @@ This will install ITKR/ANTsRCore/ANTsR and finally will install LESYMAP. It's a 
 # Step 1: get the devtools package
 install.packages('devtools', repos='http://cloud.r-project.org/')
 # Step 2: ask devtools to install everything else
-devtools::install_github('dorianps/LESYMAP', dependencies = c("Depends", "Imports", "LinkingTo", "Suggests"))
+devtools::install_github('dorianps/LESYMAP')
 ```
 *****  
   
