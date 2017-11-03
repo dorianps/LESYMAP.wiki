@@ -28,7 +28,7 @@ lsm_RFs <- function(lesmat, behavior) {
   output$statistic = yourstats
   output$pvalue = yourpvalues
 
-  return(output
+  return(output)
 }
 ```
 
@@ -79,6 +79,6 @@ lsm_RFs <- function(lesmat, behavior) {
   output$statistic = yourstats
   output$pvalue = yourpvalues
 
-  return(output
+  return(output)
 }
 ```
