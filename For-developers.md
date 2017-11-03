@@ -39,5 +39,46 @@ The second rule to consider is the addition of comments in the code. It is alway
 ```
 # checking for potential infinite values,
 # and throwing an error if found
-if (any(is.inf(statistic))) error('Infite values found in statistics, something might be wrong`)
+if (any(is.inf(statistic))) 
+  error('Infite values found in statistics, something might be wrong`)
+```
+The third and last rule is that you have to add a big documentation header to your `lsm_*` file. All functions in LESYMAP has a help page which comes up in R when called with `?`, i.e., `?lsm_sccan`. We use roxygen to build that documentation. Roxygen does nothing else but reading the commented header in your file and building the respective help page. Your final function with included documentation may look something like this:
+```
+#' lsm_RFs
+#'
+#' Lesion to symptom mapping performed on a prepared matrix.
+#' Random forests are used to analyze the data.
+#'
+#' @param lesmat binary matrix (0/1) of voxels (columns)
+#' and subjects (rows).
+#' @param behavior vector of behavioral scores.
+
+#' @param ... other arguments received from \code{\link{lesymap}}.
+#'
+#' @return
+#' List of objects returned:
+#' \itemize{
+#'  \item\code{statistic} - vector of statistical values
+#'  \item\code{pvalue} - vector of pvalues
+#' }
+#'
+#' @examples{
+#' set.seed(123)
+#' lesmat = matrix(rbinom(200,1,0.5), ncol=2)
+#' set.seed(123)
+#' behavior = rnorm(100)
+#' result = lsm_RFs(lesmat, behavior)
+#' }
+#'
+#' @author FirstName LastName
+#'
+#' @export
+lsm_RFs <- function(lesmat, behavior) {
+  # your analysis here
+  output = list()
+  output$statistic = yourstats
+  output$pvalue = yourpvalues
+
+  return(output
+}
 ```
