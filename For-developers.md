@@ -1,7 +1,7 @@
 The LESYMAP package is completely open source. You can write your own functions, integrate them in LESYMAP, and push your changes in Github. All you need to know is the R language and how the LESYMAP package is organized.
 
 ##### Before you start
-We would greatly appreciate contributions from the community. To provide your solutions, bug fixes, or new functions in LESYMAP, you need to create Github pull requests. If you have never used Github before, you may need to familiarize yourself a bit, but is typically a quick learning curve.  
+To provide your solutions, bug fixes, or new functions in LESYMAP, you need to create Github pull requests. If you have never used Github before, you may need to familiarize yourself a bit, but is typically a quick learning curve.  
 
 #### LESYMAP structure
 All LESYMAP functions can be classified in three main components.
