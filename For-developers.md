@@ -52,7 +52,6 @@ The third and last rule is that you have to add a big documentation header to yo
 #' @param lesmat binary matrix (0/1) of voxels (columns)
 #' and subjects (rows).
 #' @param behavior vector of behavioral scores.
-
 #' @param ... other arguments received from \code{\link{lesymap}}.
 #'
 #' @return
