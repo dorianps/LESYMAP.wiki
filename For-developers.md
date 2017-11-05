@@ -40,16 +40,16 @@ lsm_RFs <- function(lesmat, behavior) {
 ```
 
 #### The importance of documentation
-The first rule to consider is that someone else will need to read your code when there is doubt that there is a bug. For this reason, your variables should have meaningful names when possible. For example, a variable name `statistic` is meaningful, while a variable name `krstat2` is not.  
+Please consider sooner or later someone will need to read your code. For this reason, your variables should have meaningful names. For example, a variable name `statistic` is meaningful, while a variable name `krstat2` is not.  
   
-The second rule to consider is the addition of comments in the code. It is always helpful to read in plain English what you are trying to do in a section, than figuring that out from your code. Something like this would be helpful:
+Second, please add comments to the code, to explain what is being done or why. It is always helpful to read in plain English what the code is doing rather than figuring this out from the code. Something like this would be helpful:
 ```
 # checking for potential infinite values,
 # may happen in BM tests
 if (any(is.inf(statistic))) 
   stop('Infite values found in statistics, something might be wrong`)
 ```
-The third and last rule is that you have to add a big documentation header to your `lsm_*` file. All functions in LESYMAP has a help page which comes up in R when called with `?`, i.e., `?lsm_sccan`. We use roxygen to build that documentation. Roxygen does nothing else but reading the commented header in your file and building the respective help page. Your final function with included documentation may look something like this:
+Third, each added function requires a documentation header. This documentation is what you see in R when you type i.e. `?lesymap` or `?lsm_sccan`. A specific package is used (roxygen) to build that documentation from the documentation header. Your final function with included documentation may look something like this:
 ```
 #' lsm_RFs
 #'
@@ -91,8 +91,9 @@ lsm_RFs <- function(lesmat, behavior) {
   return(output)
 }
 ```
+Fourth, you can use RStudio and open the LESYMAP.proj project. This will open the environment for you to quickly install the package with all your changes, so you can check quickly how the software will work after your changes. When you are done editing, you should can press "Check" in the "Build" tab on the right (or use `devtools::check()`).
+  
+##### Using Github
+LESYMAP is hosted in github, a platform that makes it easy for developers to keep track of any changes in the code. To provide your solutions, bug fixes, or new functions in LESYMAP, you need to create Github pull requests. If you have never used Github before, you may need to familiarize yourself a bit, but is typically a quick learning curve.  
 
-##### Before you start
-LESYMAP is hosted in github, a platform that makes it easy for developers to keep track of any changes of the code. To provide your solutions, bug fixes, or new functions in LESYMAP, you need to create Github pull requests. If you have never used Github before, you may need to familiarize yourself a bit, but is typically a quick learning curve.  
-
-That's it, feel free to open a github issue if you embark in the endeavor of helping out with LESYMAP development.
+*That's it, feel free to open a github issue if you embark in the endeavor of helping out with LESYMAP development.*
