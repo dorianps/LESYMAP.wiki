@@ -41,9 +41,9 @@ The first rule to consider is that someone else will need to read your code when
 The second rule to consider is the addition of comments in the code. It is always helpful to read in plain English what you are trying to do in a section, than figuring that out from your code. Something like this would be helpful:
 ```
 # checking for potential infinite values,
-# and throwing an error if found
+# may happen in BM tests
 if (any(is.inf(statistic))) 
-  error('Infite values found in statistics, something might be wrong`)
+  stop('Infite values found in statistics, something might be wrong`)
 ```
 The third and last rule is that you have to add a big documentation header to your `lsm_*` file. All functions in LESYMAP has a help page which comes up in R when called with `?`, i.e., `?lsm_sccan`. We use roxygen to build that documentation. Roxygen does nothing else but reading the commented header in your file and building the respective help page. Your final function with included documentation may look something like this:
 ```
