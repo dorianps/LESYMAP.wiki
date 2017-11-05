@@ -1,8 +1,7 @@
-The LESYMAP package is completely open source. You can write your own functions, integrate them in LESYMAP, and push your changes in Github. All you need to know is the R language and how the LESYMAP package is organized.
-
-##### Before you start
-To provide your solutions, bug fixes, or new functions in LESYMAP, you need to create Github pull requests. If you have never used Github before, you may need to familiarize yourself a bit, but is typically a quick learning curve.  
-
+The LESYMAP package can benefit from the contribution of other developers. You can write your own functions, integrate them in LESYMAP, and push your changes in Github. If you have never written an R function before, you may need to form an idea of what is a function first. Maybe [this page](https://www.statmethods.net/management/userfunctions.html) can help you learn about R functions.  
+  
+This wiki page explains how the LESYMAP package is organized, so you can easily integrate your tools.  
+  
 #### The LESYMAP structure
 All LESYMAP functions can be classified in three main components.
 1. **The `lesymap.R` file.**  
@@ -87,5 +86,8 @@ lsm_RFs <- function(lesmat, behavior) {
   return(output)
 }
 ```
+
+##### Before you start
+LESYMAP is hosted in github, a platform that makes it easy for developers to keep track of any changes of the code. To provide your solutions, bug fixes, or new functions in LESYMAP, you need to create Github pull requests. If you have never used Github before, you may need to familiarize yourself a bit, but is typically a quick learning curve.  
 
 That's it, feel free to open a github issue if you embark in the endeavor of helping out with LESYMAP development.
