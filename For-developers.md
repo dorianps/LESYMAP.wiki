@@ -5,7 +5,7 @@ The following paragraphs explain how the LESYMAP package is organized, so you ca
 ### The LESYMAP structure
 All LESYMAP functions can be classified in three main components.
 1. **The `lesymap.R` file.**  
-This is the generic input-output function that takes your data, runs appropriate checks, transforms the images into a matrix of voxels, submits the matrix and behavioral scores to one of the `lsm_*` functions, and puts back the results in images. `lesymap.R` is the central interface of the user with the software, and is the central point that uses most tools in in LESYMAP. The output of `lesymap.R` is a list with an added attribute `lesymap`, which marks it a special type of object that some functions can recognize. In practice, though, is just a simple list object that contains all the outputs and the details of your analysis.  
+This is the generic input-output function that takes your data, runs appropriate checks, transforms the images into a matrix of voxels, submits the matrix and behavioral scores to one of the `lsm_*` functions, and puts back the results in images. `lesymap.R` is the central interface of the software. The output of `lesymap.R` is a on object with the attribute `lesymap`. This attribute marks it as a special object for internal use, but is nothing else but a simple list object that contains all the outputs and the details of your analysis.  
 Typically you will not need to edit or change `lesymap.R` itself, unless you notice a bug that you know how to fix.
   
 2. **The `lsm_*.R` files**  
