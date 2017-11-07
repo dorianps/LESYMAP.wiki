@@ -14,5 +14,5 @@
   
 [For developers](https://github.com/dorianps/LESYMAP/wiki/For-developers)  
   
-[Credits](https://github.com/dorianps/LESYMAP/wiki/Contributions)
+[Credits](https://github.com/dorianps/LESYMAP/wiki/Credits)
 
