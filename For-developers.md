@@ -21,7 +21,7 @@ The existing `lsm_*` functions are not necessarily self-standing, they often rel
 the argument `covariates` is not a lesymap argument, but a `lsm_regresfast` argument. The user can still use it, and what happens is that the argument is passed in a chain `lesymap` -> `lsm_regresfast` -> `regresfast`.*   
   
 3. **The helper functions.**  
-LESYMAP contains other functions that are not essential but helpful to support the processing pipeline. For example `getUniqueLesionPatches` computes unique voxels and prepares the data that can be used by `lesymap.R` and `lsm_*`. Similarly `print.lesymap` prints the results of a `lesymap` object in the console. The `registerLesionToTemplate` is currently a helper function which can be used as a standalone tool to register lesion maps in template space.
+LESYMAP contains other functions that are not essential but helpful to support the processing pipeline. For example `getUniqueLesionPatches` computes unique voxels and prepares the data that can be used by `lesymap.R` and `lsm_*`. Similarly `print.lesymap` prints the results of a `lesymap` object in the console. The `registerLesionToTemplate` is standalone helper function which registers lesion maps in template space.
 
 #### A practical example
 Let's suppose you want to add a new function to perform lesion-to-symptom mapping with random forests. First, you can create a file (and function called `lsm_RFs`). In it, you can define the function that will take the behavior vector and the voxel matrix, and will output `statistic` and `pvalue`. I.e., something like:
