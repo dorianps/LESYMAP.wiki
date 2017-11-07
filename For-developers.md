@@ -24,7 +24,7 @@ the argument `covariates` is not a lesymap argument, but a `lsm_regresfast` argu
 LESYMAP contains other functions that are not essential but helpful to support the processing pipeline. For example `getUniqueLesionPatches` computes unique voxels and prepares the data that can be used by `lesymap.R` and `lsm_*`. Similarly `print.lesymap` prints the results of a `lesymap` object in the console. The `registerLesionToTemplate` is standalone helper function which registers lesion maps in template space.
 
 #### A practical example
-Let's suppose you want to add a new function to perform lesion-to-symptom mapping with random forests. First, you can create a file (and function called `lsm_RFs`). In it, you can define the function that will take the behavior vector and the voxel matrix, and will output `statistic` and `pvalue`. I.e., something like:
+Let's suppose you want to add a new function to perform lesion-to-symptom mapping with random forests. First, you can create a file named `lsm_RFs.R`. In it, you can define the function that will take the behavior vector and the voxel matrix, and will output `statistic` and `pvalue`. I.e., something like:
 ```
 lsm_RFs <- function(lesmat, behavior) {
 
