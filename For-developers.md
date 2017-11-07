@@ -91,7 +91,7 @@ lsm_RFs <- function(lesmat, behavior, ...) {
   return(output)
 }
 ```
-Fourth, you can use RStudio and open the LESYMAP.proj project. This will open the environment for you to quickly install the package with all your changes, so you can check quickly how the software will work after your changes. When you are done editing, you should can press "Check" in the "Build" tab on the right (or use `devtools::check()`).
+Fourth, you can use RStudio and open the LESYMAP.proj project. This will open the environment for you to quickly install the package with all your changes, so you can check how the software will work after your changes. When you are done editing, you should can press "Check" in the "Build" tab on the right (or use `devtools::check()`), and a thorough check will be performed in search of potential errors. This check is also performed automatically on Github if you push the changes online.
   
 ##### Using Github
 LESYMAP is hosted in Github, a platform that facilitates enormously the tracking of software changes and crowd-sourcing. In Github you can go back at any development stage and check the history of how each file was changed in the past. To your code in LESYMAP you need to make the changes in a branch of your own, then create a pull request. Your changes will be automatically checked for coding or compiling errors in the Travis platform, and then will be evaluated for their utility. If you don't know how to create a pull request or what is a software branch, please google those terms and learn the basics. The learning curve is typically quick. If you don't like the learning process... well, you you probably don't like programming either.
