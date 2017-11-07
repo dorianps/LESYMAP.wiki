@@ -79,7 +79,7 @@ Third, each added function requires a documentation header. This documentation i
 #' @author FirstName LastName
 #'
 #' @export
-lsm_RFs <- function(lesmat, behavior) {
+lsm_RFs <- function(lesmat, behavior, ...) {
 
   # your analysis here
 
