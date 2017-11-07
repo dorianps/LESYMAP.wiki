@@ -40,7 +40,7 @@ lsm_RFs <- function(lesmat, behavior) {
 ```
 
 #### The importance of documentation
-Please consider sooner or later someone will need to read your code. For this reason, your variables should have meaningful names. For example, a variable name `statistic` is meaningful, while a variable name `krstat2` is not.  
+Please consider that someone will need to read your code sooner your later (including yourself). For this reason, your variables should have meaningful names. For example, a variable name `statistic` is meaningful, while a variable name `krstat2` is not.  
   
 Second, please add comments to the code, to explain what is being done or why. It is always helpful to read in plain English what the code is doing rather than figuring this out from the code. Something like this would be helpful:
 ```
