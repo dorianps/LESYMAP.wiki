@@ -1,4 +1,4 @@
-The LESYMAP package can benefit from the contribution of other developers. You can write your own functions, integrate them in LESYMAP, and push your changes in Github. If you have never written an R function before, you may need to form an idea of what is a function first. Maybe [this page](https://www.statmethods.net/management/userfunctions.html) can help you learn about R functions.  
+The LESYMAP package can benefit from the contribution of other developers. You can write your own functions, integrate them in LESYMAP, and push your changes in Github. If you have never written an R function before, you may need to form an idea of what is a function first. Maybe [this page](https://www.statmethods.net/management/userfunctions.html) can help you start.  
   
 The following paragraphs explain how the LESYMAP package is organized, so you can integrate your code easily.  
   
