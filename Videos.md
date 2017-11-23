@@ -15,6 +15,9 @@
   
 #### Registering lesions to template space  
 [![Lesion registration](https://img.youtube.com/vi/XbSE04kKNL8/0.jpg)](https://www.youtube.com/watch?v=XbSE04kKNL8)  
+  
+#### Comparing SyNCC (slow/accurate) and SyN (fast) registrations 
+[![Comparing SyNCC vs. SyN](https://img.youtube.com/vi/mPtiIH89FtY/0.jpg)](https://www.youtube.com/watch?v=mPtiIH89FtY)  
 
 
   
