@@ -1,4 +1,4 @@
-The information of this wiki page and a simple example is presented in a [youtube video](https://youtu.be/XbSE04kKNL8).
+The information of this page and a registration example is presented in a [youtube video](https://youtu.be/XbSE04kKNL8).
 ******  
 Lesion registration is a two step process. 
 
