@@ -13,10 +13,24 @@ All you need is the filenames of the anatomical and lesion images for a single s
 ```
 anatomical = '/mnt/c/User/dp/Desktop/Subject1_anat.nii.gz'
 lesion = '/mnt/c/User/dp/Desktop/Subject1_les.nii.gz'
-newles = registerLesionToTemplate(anatomical, lesion, outprefix = '/mnt/c/User/dp/Desktop/Subj1onTemplate_')
+lesyreg = registerLesionToTemplate(anatomical, lesion, outprefix = '/mnt/c/User/dp/Desktop/Subj1onTemplate_')
+
+18:36:04 Template undefined, using provided MNI152_2009c
+     /home/dp/R/x86_64-pc-linux-gnu-library/3.2/LESYMAP/extdata/template/other_templates/MNI152_2009c
+18:36:04 Loading subject's anatomical...
+18:36:04 Loading subject's lesion file...
+18:36:04 Assuring lesion and antomical are in the same space...
+18:36:04 Running bias correction on anatomical...
+18:36:27 Denoising the anatomical...
+18:36:37 Skull-stripping subject's image...
+18:50:22 Running template registration (expect >1 hour) ...
+19:56:54 Applying registration to lesion image...
+19:56:55 Lesion size native: 53.21 ml
+19:56:56 Lesion size template: 55.8 ml
+19:56:56 Done! 1.3 hours
 ```
   
-If you don't specify a template, the provided MNI template will be used (MNI152 ICBM 2009c). The template is installed with the LESYMAP package [on your computer](https://github.com/dorianps/LESYMAP/wiki/Data).  
+If you don't specify a template, the provided MNI template will be used (MNI152 ICBM 2009c).  
   
 For more detailed documentation type:
 ```
