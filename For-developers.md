@@ -95,6 +95,6 @@ Fourth, you can use RStudio and open the LESYMAP.proj project. This will open th
   
 ##### Using Github
 LESYMAP is hosted in Github, a platform that facilitates enormously the tracking of software changes and crowd-sourcing. In Github you can go back at any development stage and check the history of how each file was changed in the past. To integrate your code in LESYMAP you need to make the changes in a branch of your own, then create a pull request. Your changes will be automatically checked for coding or compiling errors in the Travis platform, and then will be evaluated by a human. If the changes are useful to the community and do not compromise the existing LESYMAP functionality, your code will be merged with the master branch.  
-If you don't know how to create a pull request in Github, or what is a software branch, please google those terms and learn the basics. The learning curve is typically quick. If you don't like the learning process... well, you you probably don't like programming either.
+If you don't know how to create a pull request in Github, or what is a software branch, please google those terms and learn the basics. The learning curve is typically quick. If you don't like the learning process... well, you you probably don't like programming either. :)
 
 *That's it, feel free to open a github issue if you embark in the endeavor of helping out with LESYMAP development.*
