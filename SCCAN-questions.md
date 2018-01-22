@@ -1,0 +1,26 @@
+SCCAN stands for Sparse Canonical Correlation Analysis for Neuroimaging. Strictly speaking, SCCAN is not a statistical method but an optimization routine that follows machine learning principles. The way SCCAN  works is new to many users, thus I receive the same questions frequently. Below are the answers to some of these questions.
+
+#### How does SCCAN work?
+SCCAN finds a set of voxels that together contribute to the behavioral deficit. These voxels are found slowly in a number of internal iterations, by giving weights to each voxel. At each iteration, weights are smoothed, and isolated voxels are set back to zero (the lesion of a single voxel does not cause deficit, remember?). The extent of the final solution depends largely on the `sparseness`. When SCCAN is called to find a solution, it is basically being asked to find a solution of a certain extent (aka `sparseness`). However, since you don't know how extensive the results should be, LESYMAP runs internal 4-fold cross-validation procedures to find what is the best `sparseness`. This means that your patients are split in 4 groups, SCCAN is run on 3/4 and behavior and behavioral scores are predicted on 1/4 using the voxel weights. The best `sparseness` is that which produces the most accurate predictions of patients that were never seen before. Once the best `sparseness` is found, a final SCCAN is run on all subjects using that value, which produces the final map you see in the results.
+
+
+#### Why the results don't change when I change the p-value threshold?
+Because the p-value threshold has no impact on individual parts of the map. The only way to change the extent of results is by setting a different `sparseness`.
+
+#### Why do I get a p-value then, what does it measure?
+There is a single p-value you should look when running SCCAN. That is the p-value of the correlation between true and predicted behavioral scores at the best `sparseness` value, and is called `CVcorrelation.pval`. This is the p-value of the solution as a whole, not of individual voxels. This global p-value is used for one thing only: to decide whether the solution that is found is robust enough to be considered valid. For example, if the relationship between lesions and deficit is too poor, the solutions will be almost random, and are not good enough to predict new patients. As a result `CVcorrelation.pval` might be 0.23, which indicates an almost random solution.
+
+#### Why do I get the same result when I change `pThreshold`?
+Because `pThreshold` is used only to decide whether to keep or drop the global result, not to threshold single voxels. The only way to get more extensive or more restricted results is to manually set `sparseness` to higher or lower values, respectively.
+
+#### How do I change the extent of the results?
+By setting a different sparseness value (see above). This is not advised, however. The benefit of SCCAN as implemented in LESYMAP is that the researcher has limited ability to "play around" with statistics until the desired amount of results comes out.
+
+#### What happens if I increase sparseness, will I find simple more extensive results?
+No. The effect of `sparseness` is different from the effect of p-values in traditional statistics. A larger sparseness will tell the algorithm that it has more freedom to retain voxels with smaller weights. However, this has an impact also on the other voxels. There will probably be less iterations (faster solution). But since voxel weights are refined at each iteration, the final result will have different weights also around the peaks. Typically, the peaks that are found at low `sparseness` are less peaky at high sparseness. You may start to see a valley at larger sparseness where you saw a peak at small sparseness. The overall pattern of results may look similar - the most relevant region is still the same - but the relationship of weights for nearby voxels will be different.
+
+#### Why is the `pmap` empty?
+The pmap will always be empty when you use SCCAN, because SCCAN is not a voxel-wise method, and it doesn't produce p-values for each individual voxel. The `pmap` is output just for compatibility with voxel-wise methods but it has no meaning. The only map your should care is `stats`, which contains the voxel weights - the higher the weight the more important that voxel is in relation to behavior.
+
+#### Is SCCAN 100% precise?
+No. SCCAN is usually more precise than voxel-wise methods, but is not a magic method. Simulations show that slight displacements in peaks can be observed with SCCAN, too (see the [comparison video](https://www.youtube.com/watch?v=ppIKBGqykjA)). These displacements may occur for various reasons, one of which might be that the noise introduced in simulations may push the behavioral score to relate better with a neighboring area than the area that produced it. Although these effects deserve more investigation, for now you can assume that true behavioral scores are also noisy, and, therefore, may also produce a slight displacement with any method. This is not a problem of the method itself, and so the solution is better to be searched elsewhere (i.e., more robust cognitive batteries).
