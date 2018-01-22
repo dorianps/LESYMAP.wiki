@@ -19,7 +19,7 @@ By increasing `sparseness` to get more voxels or decreaseing `sparseness` to get
 #### What happens if I increase sparseness, will I find simply more extensive results?
 No. The effect of `sparseness` is different from the effect of p-values in traditional statistics. A larger sparseness will tell the algorithm that it has more freedom to retain voxels with smaller weights. However, this has an impact also on the other voxels. There will probably be less iterations (faster solution). But since voxel weights are refined at each iteration, the final result will have different weights also around the peaks. Typically, the peaks identified at low `sparseness` start to look like valleys at high `sparseness`. The overall pattern of results may look similar - the most relevant region is still the same - but the relationship of weights with nearby voxels will be different.
 
-#### Why is the `pmap` empty?
+#### Why is `pmap` empty when I use SCCAN?
 The pmap will always be empty when you use SCCAN, because SCCAN is not a voxel-wise method, and it doesn't produce p-values for each individual voxel. The `pmap` is output just for compatibility with voxel-wise methods but it has no meaning. The only map your should care is `stats`, which contains the voxel weights - the higher the weight the more important that voxel is in relation to behavior.
 
 #### Is SCCAN 100% precise?
