@@ -11,7 +11,7 @@ Because the p-value threshold has no impact on individual parts of the map. The 
 There is a single p-value you should look when running SCCAN. That is the p-value of the correlation between true and predicted behavioral scores at the best `sparseness` value, and is called `CVcorrelation.pval`. This is the p-value of the solution as a whole, not of individual voxels. This global p-value is used for one thing only: to decide whether the solution that is found is robust enough to be considered valid. For example, if the relationship between lesions and deficit is too poor, the solutions will be almost random, and are not good enough to predict new patients. As a result `CVcorrelation.pval` might be 0.23, which indicates an almost random solution.
 
 #### Why do I get the same result when I change `pThreshold`?
-Because `pThreshold` is used only to decide whether to keep or drop the global result, not to threshold single voxels. The only way to get more extensive or more restricted results is to manually set `sparseness` to higher or lower values, respectively.
+Because `pThreshold` is used only to decide whether to keep or drop the global result, not to threshold single voxels. The only way to get more or less voxels in the final map is to change `sparseness`.
 
 #### How do I change the extent of the results?
 By setting a different `sparseness` value (see above). This is not advised, however. The benefit of SCCAN as implemented in LESYMAP is that the researcher has limited ability to "play around" with statistics and produce the desired extent.
