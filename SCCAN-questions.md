@@ -14,7 +14,7 @@ There is a single p-value you should look when running SCCAN. That is the p-valu
 Because `pThreshold` is used only to decide whether to keep or drop the global result, not to threshold single voxels. The only way to get more extensive or more restricted results is to manually set `sparseness` to higher or lower values, respectively.
 
 #### How do I change the extent of the results?
-By setting a different `sparseness` value (see above). This is not advised, however. The benefit of SCCAN as implemented in LESYMAP is that the researcher has limited ability to "play around" with statistics until the desired amount of results comes out.
+By setting a different `sparseness` value (see above). This is not advised, however. The benefit of SCCAN as implemented in LESYMAP is that the researcher has limited ability to "play around" with statistics and produce the desired extent.
 
 #### What happens if I increase sparseness, will I find simply more extensive results?
 No. The effect of `sparseness` is different from the effect of p-values in traditional statistics. A larger sparseness will tell the algorithm that it has more freedom to retain voxels with smaller weights. However, this has an impact also on the other voxels. There will probably be less iterations (faster solution). But since voxel weights are refined at each iteration, the final result will have different weights also around the peaks. Typically, the peaks identified at low `sparseness` start to look like valleys at high `sparseness`. The overall pattern of results may look similar - the most relevant region is still the same - but the relationship of weights with nearby voxels will be different.
