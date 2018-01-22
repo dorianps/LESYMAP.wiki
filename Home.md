@@ -10,6 +10,8 @@
   
 [Understanding permutations](https://github.com/dorianps/LESYMAP/wiki/Understanding-permutations)  
   
+[SCCAN questions](https://github.com/dorianps/LESYMAP/wiki/SCCAN-questions)  
+  
 [Known limitations](https://github.com/dorianps/LESYMAP/wiki/Known-Limitations)  
   
 [For developers](https://github.com/dorianps/LESYMAP/wiki/For-developers)  
