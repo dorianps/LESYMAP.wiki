@@ -16,6 +16,13 @@ For example, setting `directionalSCCAN=TRUE` will produce a map in which negativ
 
 ## Examples
 
+## Why we need to search both positive and negative sparseness
+Because sometimes a negative sparseness causes instability in our experience. This is particularly true when the signal is poor. For example, in a real dataset with 27 subjects, the search for negative sparseness reaches a CVcorr=XXX (p=XXX, non-significant), while the search for positive sparsness yields CVcorr=XXXX (p=XXX, significant). Thus, we think it is important to have the optimization algorithm search on both sides.
+
+## The bimodal optimization problem
+LESYMAP uses the `optimize()` function in R to obtain an efficient and timely search for optimal sparseness. This function guarantees the identification of the best solution if the distrubution of solutions is unimodal, i.e., if the sparsness continuum has a single peak that yields maximum CV correlation. The new approach of searching positive and negative sparseness likely forms a bimodal distribution, i.e., there might be a peak on the positive side and a peak on the negative side. While this is a problem to keep present, our tests so far succeed both on real and simulated data at finding the optimal sparseness on whichever side it is. If you are in doubt for your analyses, run two separate analyses, one with `lowersparseness=-9; upperSparseness=-0.005` and one with `lowerSparseness=0.005; upperSparseness=0.9`. Try to see if the side with the maximum CV correlation corresponds to what was found automatically by LESYMAP. If you see discrepancies, let the author of the package know. The separate search on each side is a potential solution we can integrate in LESYMAP, but takes twice the time to run and doesn't seem to be necessary.
+
+
 
 ## Breaking compatibility with previous versions.
 The default behavior in LESYMAP `v0.0.0.9201` is to set `directionalSCCAN=TRUE`. To obtain results with the old method, use `directionalSCCAN=FALSE`. We also changed the default `cvRepetitions` value so that smaller samples require more repetitions for stable results. We also took the opportunity to change some argument names (old -> new):
