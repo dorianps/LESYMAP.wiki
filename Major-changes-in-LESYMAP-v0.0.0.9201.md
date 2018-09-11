@@ -31,8 +31,8 @@ The default behavior in LESYMAP `v0.0.0.9201` is to set `directionalSCCAN=TRUE`.
 3. nfolds -> nFolds (optimize_SCCANsparseness)
 
 ## Introducing the `maxBased` argument
-The standard behavior in LESYMAP is to run SCCAN and threshold voxel weights to >10% of the peak weight in post-processing. This means that SCCAN tries to converge through a solution through internal iterations, then we clip the low weights in LESYMAP. Another approach is to force SCCAN itself to clip the values in its internal iterations. This is done with the `maxBased` argument. Our examples indicate that `maxBased=TRUE` produces very similar maps to the standard LESYMAP output, but is several times faster. We don't use `maxBased=TRUE` as default in LESYMAP, but you can try this experimental approach.  
-*Note, the sparseness convergence is very different when `maxBased=TRUE`; you should not use the optimal sparseness obtained with `maxBased=TRUE` to run analyses with `maxBased=FALSE`.*
+The standard behavior in LESYMAP is to run SCCAN and threshold voxel weights to >10% of the peak weight in post-processing. This means that SCCAN tries to converge through a solution through internal iterations, then we clip the low weights in LESYMAP. Another approach is to force SCCAN itself to clip the values in its internal iterations. This is done with the `maxBased` argument. Our examples indicate that `maxBased=TRUE` produces very similar maps to the standard LESYMAP output, but is several times faster. We don't use `maxBased=TRUE` as default in LESYMAP yet, but you can try this experimental approach.  
+*Note, the optimal sparseness identified with `maxBased=TRUE` cannot be applied to an analysis with `maxBased=FALSE`; sparseness tends to be larger when `maxBased=TRUE` and will not be the most optimal.*
 
 [TO BE CONTINUED]
 
