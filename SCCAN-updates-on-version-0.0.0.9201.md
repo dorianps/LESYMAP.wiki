@@ -4,10 +4,10 @@ In short, LESYMAP needs both to show the direction of relationship with behavior
 `0.0.0.9009 -> 0.0.0.9201`
 
 ## Problem
-LESYMAP used only positive sparseness. This forced all the voxels to have weights with positive or negative sign, but not to cross the 0 value. In SCCAN langauge this means that the weights were unsigned, the sign of the weight doesn't really matter because a solution can be found on both sides provided that the behavioral component is also allowed to flip signs to accomodate the best solution.
+LESYMAP used only positive sparseness. This forced all the voxels to have weights with positive or negative sign, but not to cross the 0 value. In SCCAN language this means that the weights were unsigned, the sign of the weight didn't really matter because a solution could be found on the positive or negative side as long as the weight could be flipped accordingly (we allowed SCCAN to flip the behavioral weights).
 
 ## Solution
-To allow weight assignment on both sides we have enabled `directionalSCCAN`, a new argument which tells LESYMAP to (1) allow signed voxel weights and (2) to identify the correct voxel-behavior relationship direction. Thus, when `directionalSCCAN=TRUE`, LESYMAP will produce a map of weights that accurately related to behavior. Negative weights mean that the relationship with behavior is inverse (behavioral scores go down when that area is lesioned), and the opposite is true for positive voxel weights.
+To allow the assignment of both positive and negative voxel weights, a new argument is added: `directionalSCCAN`. When set to `TRUE`, this argument (1) will force the search of the full sparseness range (-09 to 0.9), and (2) will return a map with correctly oriented voxel weights. For example, setting `directionalSCCAN=TRUE` will produce a map in which negative weights are inversely related to behavioral scores (lesion = lower behavioral score) behavioral scores go down when that area is lesioned), and the opposite is true for positive voxel weights.
 
 ## Practical solution
 
