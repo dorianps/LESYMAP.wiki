@@ -7,18 +7,20 @@ In short, LESYMAP needs both to show the direction of relationship with behavior
 LESYMAP used only positive sparseness. This forced all the voxels to have weights with positive or negative sign, but not to cross the 0 value. In SCCAN language this means that the weights were unsigned, the sign of the weight didn't really matter because a solution could be found on the positive or negative side as long as the weight could be flipped accordingly (we allowed SCCAN to flip the behavioral weights).
 
 ## Solution
-To allow the assignment of both positive and negative voxel weights, a new argument is added: `directionalSCCAN`. When set to `TRUE`, this argument (1) will force the search of the full sparseness range (-09 to 0.9), and (2) will return a map with correctly oriented voxel weights. For example, setting `directionalSCCAN=TRUE` will produce a map in which negative weights are inversely related to behavioral scores (lesion = lower behavioral score) behavioral scores go down when that area is lesioned), and the opposite is true for positive voxel weights.
+To allow the assignment of both positive and negative voxel weights, a new argument is added: `directionalSCCAN`. When set to `TRUE`, this argument: 
+1. will force the search of the full sparseness range (-09 to 0.9), and 
+2. will return a map with correctly oriented voxel weights.  
 
-## Practical solution
+For example, setting `directionalSCCAN=TRUE` will produce a map in which negative weights are inversely related to behavioral scores (lesion = lower behavioral score), and positive weights are directly related to behavioral scores (non-lesion = lower behavioral score).
 
 ## Examples
 
 
 ## Different default behavior
-In the new version `0.0.0.9201` LESYMAP does not act anymore in the traditional way, because by we have set `directionalSCCAN=TRUE` by default. If you want to obtain results the same way as in previous version, set `directionalSCCAN=FALSE`.
+The default behavior in LESYMAP has changed in `v0.0.0.9201` because by default `directionalSCCAN=TRUE`. To obtain result with the old method, use `directionalSCCAN=FALSE`.
 
-## Other changes break in
-Initially we thought to integrate these changes without changing the default behavior. However
+## Other argument changes
+Once we decided the break in Initially we thought to integrate these changes without changing the default behavior. However
 
 [TO BE CONTINUED]
 
