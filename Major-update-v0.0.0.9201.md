@@ -27,7 +27,7 @@ If you want to check this issue on your own data, run LESYMAP twice: one time wi
 `lowersparseness=-9; upperSparseness=-0.005`  
 and one time with   
 `lowerSparseness=0.005; upperSparseness=0.9`.  
-Check if the side with the maximum CV correlation corresponds to what LESYMAP found automatically by itself. If you see discrepancies, let us know so we can consider integrating dual side search in LESYMAP. Currently it would take too long to search positive and negative sparseness separately.
+Check if the side with the maximum CV correlation corresponds to what LESYMAP found automatically by itself. If you see discrepancies, let us know so we can consider integrating dual side search in LESYMAP. Currently, it doesn't seem worth to integrate such a lengthy procedure as a standard approach in LESYMAP.
 
 
 
