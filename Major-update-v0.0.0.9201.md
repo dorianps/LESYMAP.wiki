@@ -34,8 +34,9 @@ The default behavior in LESYMAP `v0.0.0.9201` is to set `directionalSCCAN=TRUE`.
 3. nfolds -> nFolds (optimize_SCCANsparseness)
 
 ### Introducing the `maxBased` argument
-The standard behavior in LESYMAP is to run SCCAN and threshold voxel weights to >10% of the peak weight in post-processing. This means that SCCAN tries to converge through a solution through internal iterations, then we clip the low weights in LESYMAP. Another approach is to force SCCAN itself to clip the values in its internal iterations. This is done with the `maxBased` argument. Our examples indicate that `maxBased=TRUE` produces very similar maps to the standard LESYMAP output, but is several times faster. We don't use `maxBased=TRUE` as default in LESYMAP yet, but you can try this experimental approach.  
-*Note, the optimal sparseness identified with `maxBased=TRUE` cannot be applied to an analysis with `maxBased=FALSE`; sparseness tends to be larger when `maxBased=TRUE` and will not be the most optimal.*
+*Note, this is an experimental feature.*  
+The standard approach of LESYMAP is to run SCCAN and threshold voxel weights to >10% of the weight peak. Another approach would be to run the 10% thresholding directly within SCCAN iterations. This is done by using `maxBased=TRUE`. Since SCCAN uses internal pruning of voxels based on an arbitrary 10% threshold, this solution is conceptually different from the standard LESYMAP approach. From a runtime perspective, SCCAN converges 2-10 times faster to a solution with `maxBased=TRUE`, which makes it an ideal solution to cut the analysis times. Although we have noticed very similar results with the standard LESYMAP and the maxBased approach, we have also noticed that the maxBased results are sometimes discrepant and suboptimal. Thus, despite the gain in time when `maxBased=TRUE` - indeed, SCCAN runs 2-10 times faster - we have not adopted this approach as a stable solution.
+*Important! The optimal sparseness identified with `maxBased=TRUE` cannot be applied to an analysis with `maxBased=FALSE`. Sparseness tends to be larger in the first case.*
 
 [TO BE CONTINUED]
 
