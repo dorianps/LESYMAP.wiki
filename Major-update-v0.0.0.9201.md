@@ -1,4 +1,6 @@
-# [work in progress]
+This update focuses mostly on improving the SCCAN method.
+
+******  
 
 In earlier LESYMAP versions, SCCAN used to identify unidirectional relationships of voxels with behavior. This means that the resulting map could not have both positive and negative voxel weights. In principle, this approach works fine for most analyses, and was highly effective in our simulations. Normally, behavioral deficits are caused by a single direction of voxel change (the lesion) and not by the opposite of it (the healthy tissue). However, this assumption may not always hold.  On one side, there is literature showing that partial lesion or preservation of some regions may exacerbate cognitive deficits. On the other side, researchers observed dual sided effects in mass-univariate analyses.
 
