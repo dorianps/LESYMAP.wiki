@@ -31,10 +31,10 @@ Check if the side with the maximum CV correlation corresponds to what LESYMAP fo
 
 
 
-### Default behavior in LESYMAP `v0.0.0.9201`
+### Default SCCAN approach in LESYMAP `v0.0.0.9201`
 Be default, `directionalSCCAN=TRUE`, therefore a full search of positive and negative sparseness will be performed.
 
-### What if I want the old LESYMAP approach?
+### What if I want the old SCCAN approach?
 Simply set `directionalSCCAN=FALSE`.
 
 ### Introducing the `maxBased` argument
