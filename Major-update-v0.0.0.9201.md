@@ -12,7 +12,7 @@ To allow the assignment of both positive and negative voxel weights, a new argum
 1. force the search of both positive and negative weights
 2. return a map with correctly oriented voxel weights with respect to behavior.  
   
-For example, setting `directionalSCCAN=TRUE` will produce a map in which negative weights are inversely related to behavioral scores (lesion = lower behavioral score), and positive weights are directly related to behavioral scores (non-lesion = lower behavioral score).
+For example, setting `directionalSCCAN=TRUE` will produce a map in which negative weights are inversely related to behavioral scores (0-lesion = lower behavioral score), and positive weights are directly related to behavioral scores (1-healthy = lower behavioral score).
 
 ### How does it work
 When running SCCAN, a positive sparseness (i.e., 0.02) forces all the voxels to have weights on one side of the spectrum, i.e., all positive or all negative. This means that the weights are **unsigned**. To allow **signed** voxel weights, sparseness must be negative. Thus, in LESYMAP `v0.0.0.9201` we expanded the sparseness search to go from `-0.9` to `0.9`.
