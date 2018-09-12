@@ -14,6 +14,13 @@ To allow the assignment of both positive and negative voxel weights, a new argum
   
 For example, setting `directionalSCCAN=TRUE` will produce a map in which negative weights are inversely related to behavioral scores (0-lesion = lower behavioral score), and positive weights are directly related to behavioral scores (1-healthy = lower behavioral score).
 
+  
+### Default SCCAN approach in LESYMAP `v0.0.0.9201`
+Be default, `directionalSCCAN=TRUE`, therefore a full search of positive and negative sparseness will be performed.
+
+### What if I want the old SCCAN approach?
+Simply set `directionalSCCAN=FALSE`.
+  
 ### How does it work
 When running SCCAN, a positive sparseness (i.e., 0.02) forces all the voxels to have weights on one side of the spectrum, i.e., all positive or all negative. This means that the weights are **unsigned**. To allow **signed** voxel weights, sparseness must be negative. Thus, in LESYMAP `v0.0.0.9201` we expanded the sparseness search to go from `-0.9` to `0.9`.
 
@@ -29,13 +36,6 @@ and one time with
 `lowerSparseness=0.005; upperSparseness=0.9`.  
 Check if the side with the maximum CV correlation corresponds to what LESYMAP found automatically by itself. If you see discrepancies, let us know so we can consider integrating dual side search in LESYMAP. Currently, it doesn't seem worth to integrate such a lengthy procedure as a standard approach in LESYMAP.
 
-
-
-### Default SCCAN approach in LESYMAP `v0.0.0.9201`
-Be default, `directionalSCCAN=TRUE`, therefore a full search of positive and negative sparseness will be performed.
-
-### What if I want the old SCCAN approach?
-Simply set `directionalSCCAN=FALSE`.
 
 ### Introducing the `maxBased` argument
 *Note, this is an experimental feature.*  
