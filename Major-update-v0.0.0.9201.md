@@ -8,10 +8,10 @@ To address this issue, we updated LESYMAP to allow both positive and negative vo
 
 
 ### `directionalSCCAN`
-To allow the assignment of both positive and negative voxel weights, a new argument is added: `directionalSCCAN`. When set to `TRUE`, this argument: 
-1. will force the search of both positive and negative weights
-2. will return a map with correctly oriented voxel weights with respect to behavior.  
-
+To allow the assignment of both positive and negative voxel weights, a new argument is added: `directionalSCCAN`. Tet `directionalSCCAN=TRUE` to: 
+1. force the search of both positive and negative weights
+2. return a map with correctly oriented voxel weights with respect to behavior.  
+  
 For example, setting `directionalSCCAN=TRUE` will produce a map in which negative weights are inversely related to behavioral scores (lesion = lower behavioral score), and positive weights are directly related to behavioral scores (non-lesion = lower behavioral score).
 
 ### How does it work
