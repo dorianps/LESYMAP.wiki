@@ -1,5 +1,7 @@
 [What is lesion to symptom mapping](https://github.com/dorianps/LESYMAP/wiki/What-is-lesion-to-symptom-mapping)  
   
+[What's new in v0.0.0.9201](https://github.com/dorianps/LESYMAP/wiki/What's-new-in-v0.0.0.9201)  
+  
 [Videos](https://github.com/dorianps/LESYMAP/wiki/Videos)  
   
 [Installing LESYMAP](https://github.com/dorianps/LESYMAP/wiki/Lesymap-Installation)  
