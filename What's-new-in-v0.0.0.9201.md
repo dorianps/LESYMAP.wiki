@@ -231,4 +231,4 @@ save.lesymap(lsmLesyPosSidedMaxbased, 'lsmLesyPosSidedMaxbased')
 
 ```
 This time the anterior region is missed and the posterior is found.
-![2018-09-14_13h20_34](https://user-images.githubusercontent.com/9083517/45565690-4886e900-b822-11e8-8e2b-0f5ce532d1a0.png)
+![2018-09-14_13h29_35](https://user-images.githubusercontent.com/9083517/45565801-c77c2180-b822-11e8-9dc4-03d7ed9bd3f5.png)
