@@ -77,7 +77,7 @@ dir.create('/DATA/dorian/lsmLesySimulations')
 setwd('/DATA/dorian/lsmLesySimulations')
 ```
 
-A search for sparseness both positive and negative converges correctly on the negative side, and finds both areas in the correct relationship with behavior:
+A search for sparseness both positive and negative converges correctly on the negative side:
 ```
 lsmLesyDualSided = lesymap(lesions, simBehavior,
                             method='sccan',
@@ -126,4 +126,57 @@ lsmLesyDualSided = lesymap(lesions, simBehavior,
 
 save.lesymap(lsmLesyDualSided, 'lsmLesyDualSided')
 ```
+Both areas are correctly found, and the relationship with behavior is retained:
 ![2018-09-14_13h20_34](https://user-images.githubusercontent.com/9083517/45565337-4d976880-b821-11e8-8845-1990e9145d9e.png)
+  
+Now the old SCCAN approach, searching only for positive sparseness:
+```
+lsmLesyPosSided = lesymap(lesions, simBehavior,
+                           method='sccan',
+                           directionalSCCAN=T,
+                           upperSparseness=0.9,
+                           lowerSparseness=0.005)
+
+23:16:08 Running LESYMAP 0.0.0.9009 
+23:16:08 Checking a few things...
+23:16:08 SCCAN method: ignoring patch, nperm, and multiple comparison...
+23:16:08 Searching voxels lesioned >= 10% subjects...326828 found
+23:16:09 noPatch true - Patches will not be used...
+23:16:09 Computing lesion matrix... 131x326828
+23:16:15 Running analysis: sccan ...
+       Searching for optimal sparseness:
+         lower/upper bound:	  0.005 / 0.9
+         cvRepetitions:		  3
+         nFolds:		  4
+         sparsenessPenalty:	  0.03
+         optim tolerance:	  0.03
+23:16:19        Checking sparseness 0.347 ... CV correlation 0.438 (0.566) (cost=0.573)
+23:38:10        Checking sparseness 0.558 ... CV correlation 0.457 (0.562) (cost=0.560)
+00:02:03        Checking sparseness 0.689 ... CV correlation 0.457 (0.556) (cost=0.564)
+00:26:56        Checking sparseness 0.568 ... CV correlation 0.457 (0.562) (cost=0.560)
+00:51:04        Checking sparseness 0.477 ... CV correlation 0.460 (0.563) (cost=0.554)
+01:12:02        Checking sparseness 0.428 ... CV correlation 0.464 (0.556) (cost=0.549)
+01:31:11        Checking sparseness 0.397 ... CV correlation 0.462 (0.557) (cost=0.550)
+01:49:54        Checking sparseness 0.418 ... CV correlation 0.463 (0.556) (cost=0.549)
+02:09:10        Checking sparseness 0.447 ... CV correlation 0.464 (0.556) (cost=0.550)
+02:28:26        Checking sparseness 0.428 ... CV correlation 0.464 (0.556) (cost=0.549)
+       Found optimal sparsenes 0.428 (CV corr=0.464 p=0.0000000246)
+       Calling SCCAN with:
+            Components:		 1
+            Use ranks:		 1
+            Sparseness:		 0.428
+            Cluster threshold:	 150
+            Smooth sigma:	 0.4
+            Iterations:		 20
+            maxBased:		 FALSE
+            directionalSCCAN:	 TRUE
+            Permutations:	 0
+02:49:02 Preparing images...
+02:49:02 Logging call details...
+02:49:02 Done! 3.5 hours 
+
+save.lesymap(lsmLesyPosSided, 'lsmLesyPosSided')
+```
+
+Only one of the regions is found, the other is missed completely:
+![2018-09-14_13h25_03](https://user-images.githubusercontent.com/9083517/45565487-a961f180-b821-11e8-8c86-992eda051e56.png)
