@@ -22,7 +22,7 @@ The `stat.img` map produced from SCCAN will now contain correctly oriented voxel
 Be default, LESYMAP will now search for positive and negative voxel weights. This breaks the consistency with the previous behavior.
 
 ### What if I want to use the old SCCAN approach?
-There is a new argument called `directionalSCCAN`. To use SCCAN in the old manner, simply set `directionalSCCAN=FALSE`.
+There is a new argument called `directionalSCCAN`, simply set `directionalSCCAN=FALSE` to obtain results similar to the older versions of LESYMAP.
   
 ******  
   
