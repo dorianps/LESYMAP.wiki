@@ -178,5 +178,57 @@ lsmLesyPosSided = lesymap(lesions, simBehavior,
 save.lesymap(lsmLesyPosSided, 'lsmLesyPosSided')
 ```
 
-Only one of the regions is found, the other is missed completely:
+Only the anterior region is found, the posterior region is missed completely:
 ![2018-09-14_13h25_03](https://user-images.githubusercontent.com/9083517/45565487-a961f180-b821-11e8-8c86-992eda051e56.png)
+
+Switching to maxBased SCCAN with positive sparseness:
+```
+lsmLesyPosSidedMaxbased = lesymap(lesions, simBehavior,
+                          method='sccan',
+                          maxBased=T,
+                          directionalSCCAN=T,
+                          upperSparseness=0.9,
+                          lowerSparseness=0.005)
+
+02:49:04 Running LESYMAP 0.0.0.9009 
+02:49:04 Checking a few things...
+02:49:04 SCCAN method: ignoring patch, nperm, and multiple comparison...
+02:49:04 Searching voxels lesioned >= 10% subjects...326828 found
+02:49:04 noPatch true - Patches will not be used...
+02:49:04 Computing lesion matrix... 131x326828
+02:49:10 Running analysis: sccan ...
+       Searching for optimal sparseness:
+         lower/upper bound:	  0.005 / 0.9
+         cvRepetitions:		  3
+         nFolds:		  4
+         sparsenessPenalty:	  0.03
+         optim tolerance:	  0.03
+02:49:13        Checking sparseness 0.347 ... CV correlation 0.493 (0.605) (cost=0.517)
+02:56:26        Checking sparseness 0.558 ... CV correlation 0.496 (0.600) (cost=0.520)
+03:03:37        Checking sparseness 0.216 ... CV correlation 0.508 (0.603) (cost=0.498)
+03:10:47        Checking sparseness 0.136 ... CV correlation 0.488 (0.602) (cost=0.516)
+03:17:55        Checking sparseness 0.24 ... CV correlation 0.515 (0.603) (cost=0.493)
+03:25:03        Checking sparseness 0.281 ... CV correlation 0.508 (0.605) (cost=0.501)
+03:32:11        Checking sparseness 0.25 ... CV correlation 0.516 (0.603) (cost=0.492)
+03:39:20        Checking sparseness 0.26 ... CV correlation 0.511 (0.606) (cost=0.497)
+03:46:26        Checking sparseness 0.25 ... CV correlation 0.516 (0.603) (cost=0.492)
+       Found optimal sparsenes 0.25 (CV corr=0.516 p=0.000000000291)
+       Calling SCCAN with:
+            Components:		 1
+            Use ranks:		 1
+            Sparseness:		 0.25
+            Cluster threshold:	 150
+            Smooth sigma:	 0.4
+            Iterations:		 20
+            maxBased:		 TRUE
+            directionalSCCAN:	 TRUE
+            Permutations:	 0
+03:54:20 Preparing images...
+03:54:21 Logging call details...
+03:54:21 Done! 1.1 hours 
+
+save.lesymap(lsmLesyPosSidedMaxbased, 'lsmLesyPosSidedMaxbased')
+
+```
+This time the anterior region is missed and the posterior is found.
+![2018-09-14_13h20_34](https://user-images.githubusercontent.com/9083517/45565690-4886e900-b822-11e8-8e2b-0f5ce532d1a0.png)
