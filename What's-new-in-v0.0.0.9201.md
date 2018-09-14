@@ -48,3 +48,32 @@ The standard approach of LESYMAP is to run SCCAN and remove voxels with weights 
 
 
 #### Examples
+
+An inverted simulation example:
+```
+
+library(LESYMAP)
+lesydata = file.path(find.package('LESYMAP'),'extdata')
+filenames = Sys.glob(file.path(lesydata, 'lesions', 'Subject*.nii.gz'))
+behavior = Sys.glob(file.path(lesydata, 'behavior', 'behavior.txt'))
+parcellation = antsImageRead(
+  Sys.glob(file.path(lesydata, 'template', 'Parcellation_403areas.nii.gz')))
+
+lesions=imageFileNames2ImageList(filenames)
+
+# simulate regions 140 and 75
+simulatedRegions = c(140, 75)
+set.seed(123456)
+sims = simulateBehavior(lesions, errorWeight = 0.5,
+                        parcellation,
+                        label = simulatedRegions)
+
+# invert one of the region simulations and combine both
+# with an AND simulation
+sims$behavLoad[,2] = -sims$behavLoad[,2]
+simBehavior = rowMeans(sims$behavLoad)
+
+# create a folder to save results
+dir.create('/DATA/dorian/lsmLesySimulations')
+setwd('/DATA/dorian/lsmLesySimulations')
+```
