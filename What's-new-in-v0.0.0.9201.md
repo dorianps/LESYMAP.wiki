@@ -8,11 +8,11 @@ To address this issue, we updated LESYMAP to allow both positive and negative vo
 
 
 ### Introducing directional SCCAN
-To allow the assignment of both positive and negative voxel weights, changes were made to:
+To allow a full capture of all brain-behavior relationships changes were made to:
 1. allow the search of both positive and negative voxel weights
 2. return a map with correctly oriented voxel weights with respect to behavior.  
   
-Tests shows that the new approach works well both with old simulations and with new simulations of multiple brain areas with opposite relationships with behavior (see [example](https://github.com/dorianps/LESYMAP/wiki/What's-new-in-v0.0.0.9201#examples) at the end). 
+Tests show that the new approach works well both with old simulations and with new simulations of multiple brain areas with opposite relationships with behavior (see [example](https://github.com/dorianps/LESYMAP/wiki/What's-new-in-v0.0.0.9201#examples) below). 
 
 ### What should I expect as output?
 The `stat.img` map produced from SCCAN will now contain correctly oriented voxel weights with respect to behavior. Negative weights are inversely related to behavioral scores (1-lesion = lower behavioral score), and positive weights are directly related to behavioral scores (0-healthy = lower behavioral score). While `stat.img` contains normalized voxels weights between -1 and 1, raw voxel weights can be found in `rawWeights.img`.
