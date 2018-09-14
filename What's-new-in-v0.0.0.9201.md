@@ -15,14 +15,14 @@ To allow the assignment of both positive and negative voxel weights, changes wer
 Tests shows that the new approach works well both with old simulations and with new simulations with opposite direction. 
 
 ### What should I expect as output?
-The new approach will proA new argument is added For example, setting `directionalSCCAN=TRUE` will produce a map in which negative weights are inversely related to behavioral scores (0-lesion = lower behavioral score), and positive weights are directly related to behavioral scores (1-healthy = lower behavioral score).
+The `stat.img` map produced from SCCAN will now contain correctly oriented voxel weights with respect to behavior. Negative weights are inversely related to behavioral scores (1-lesion = lower behavioral score), and positive weights are directly related to behavioral scores (0-healthy = lower behavioral score). While `stat.img` contains normalized voxels weights between -1 and 1, raw voxel weights can be found in `rawWeights.img`.
 
   
-### Default SCCAN approach in LESYMAP `v0.0.0.9201`
-Be default, LESYMAP will now search for positive and negative voxel weights. This breaks the consistency with the previous behavior. 
+### Change of default behavior in `v0.0.0.9201`
+Be default, LESYMAP will now search for positive and negative voxel weights. This breaks the consistency with the previous behavior.
 
-### What if I want the old SCCAN approach?
-We have added a new argument called `directionalSCCAN`. To obtain the old behavior simply set `directionalSCCAN=FALSE`.
+### What if I want to use the old SCCAN approach?
+There is a new argument called `directionalSCCAN`. To use SCCAN in the old manner, simply set `directionalSCCAN=FALSE`.
   
 ### How does it work
 When running SCCAN, a positive sparseness (i.e., 0.02) forces all the voxels to have weights on one side of the spectrum, i.e., all positive or all negative. In SCCAN terminology, the weights are **unsigned**. To allow **signed** voxel weights, sparseness must be negative. Thus, we expanded the sparseness search to go from `-0.9` to `0.9` in LESYMAP `v0.0.0.9201` .
