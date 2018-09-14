@@ -7,7 +7,7 @@ In earlier LESYMAP versions, SCCAN weights were unidirectional, they could not c
 To address this issue, we updated LESYMAP to allow both positive and negative voxel weights.
 
 
-### `directionalSCCAN`
+### Introducing directional SCCAN
 To allow the assignment of both positive and negative voxel weights, a new argument is added: `directionalSCCAN`. Tet `directionalSCCAN=TRUE` to: 
 1. force the search of both positive and negative weights
 2. return a map with correctly oriented voxel weights with respect to behavior.  
