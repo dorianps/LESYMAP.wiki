@@ -128,12 +128,12 @@ save.lesymap(lsmLesyDualSided, 'lsmLesyDualSided')
 ```
   
 Both areas are correctly found, and the relationship with behavior is retained:  
+(blue=negative correlation with behavior, red=positive correlation with behavior)  
+(dark areas are the simulated regions)  
 ![2018-09-14_13h20_34](https://user-images.githubusercontent.com/9083517/45565337-4d976880-b821-11e8-8845-1990e9145d9e.png)
   
 ******  
 Now the old SCCAN approach, searching only for positive sparseness:  
-(blue=negative correlation with behavior, red=positive correlation with behavior)  
-(dark areas are the simulated regions)  
 ```
 lsmLesyPosSided = lesymap(lesions, simBehavior,
                            method='sccan',
