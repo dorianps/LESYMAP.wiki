@@ -9,7 +9,7 @@ This is the generic input-output function that takes your data, runs appropriate
 Typically you will not need to edit or change `lesymap.R` itself, unless you fix a bug or make a major contribution to the package.
   
 2. **The `lsm_*.R` files**  
-These are the statistical engines of LESYMAP. If you want to add a new type of analysis, you will probably need to add a new `lsm_*` function. A `lsm_*` function takes a matrix (often called `lesmat` in the code, which contains voxel values) and a vector (the behavioral scores). The function a specific analysis and outputs a list object that contains at least two vectors:  
+These are the statistical engines of LESYMAP. If you want to add a new type of analysis, you will probably need to add a new `lsm_*` function. A `lsm_*` function takes a matrix (often called `lesmat` in the code, which contains voxel values) and a vector (the behavioral scores). The function runs a specific analysis and returns a list object with two vectors:  
 * `statistic` (i.e., the t-score) and   
 * `pvalue` (statistical probability).   
 The returned list of outputs is used by `lesymap.R` to create the final statistical brain maps (i.e., `stat.img` and `pval.img`). In other words, the values of `statistic` and `pvalue` vectors are put back into the corresponding voxels in the image. Beside the *required* vectors, the output of `lsm_*` can contain other objects; e.g  `zscore`, `FWEthreshold`, etc. It can also contain a single character note, e.g. `'The function did not converge'`. All these additional objects are added to the final LESYMAP output.  
