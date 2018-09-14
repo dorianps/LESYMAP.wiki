@@ -46,7 +46,7 @@ Check if the side with the maximum CV correlation corresponds to what LESYMAP fo
 *Note, this is an experimental feature.*  
 The standard approach of LESYMAP is to run SCCAN and remove voxels with weights <10% of the peak weight. However, SCCAN can do this approach by itself in a sort of "internal thresholding" after each iteration. This process is much faster than standard SCCAN, and often produces similar results. However, we have noticed that `maxBased` solutions may diverge considerably from the standard solution found in LESYMAP, so this feature is there just for experimental approaches, not to be used routinely. From a runtime perspective, maxBased SCCAN is 3-20 times faster than regular SCCAN. Note that the two approaches yield different optimized sparseness values, so maxBased cannot be used to accelerate the search for optimal sparseness either.
 
-
+******  
 #### Examples
 
 A reproducible example with two opposite brain-behavior relationships:
@@ -126,9 +126,11 @@ lsmLesyDualSided = lesymap(lesions, simBehavior,
 
 save.lesymap(lsmLesyDualSided, 'lsmLesyDualSided')
 ```
-Both areas are correctly found, and the relationship with behavior is retained:
+  
+Both areas are correctly found, and the relationship with behavior is retained:  
 ![2018-09-14_13h20_34](https://user-images.githubusercontent.com/9083517/45565337-4d976880-b821-11e8-8845-1990e9145d9e.png)
   
+******  
 Now the old SCCAN approach, searching only for positive sparseness:  
 (blue=negative correlation with behavior, red=positive correlation with behavior)  
 (dark areas are the simulated regions)  
@@ -182,7 +184,8 @@ save.lesymap(lsmLesyPosSided, 'lsmLesyPosSided')
 
 Only the anterior region is found, the posterior region is missed completely:
 ![2018-09-14_13h25_03](https://user-images.githubusercontent.com/9083517/45565487-a961f180-b821-11e8-8c86-992eda051e56.png)
-
+  
+******  
 Switching to maxBased SCCAN with positive sparseness:
 ```
 lsmLesyPosSidedMaxbased = lesymap(lesions, simBehavior,
