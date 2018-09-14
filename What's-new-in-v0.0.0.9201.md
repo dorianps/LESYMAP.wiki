@@ -85,7 +85,7 @@ lsmLesyDualSided = lesymap(lesions, simBehavior,
                             upperSparseness=0.9,
                             lowerSparseness=-0.9)
 
-23:15:42 Running LESYMAP 0.0.0.9009 
+23:15:42 Running LESYMAP 0.0.0.9201 
 23:15:42 Checking a few things...
 23:15:43 SCCAN method: ignoring patch, nperm, and multiple comparison...
 23:15:43 Searching voxels lesioned >= 10% subjects...326828 found
@@ -141,7 +141,7 @@ lsmLesyPosSided = lesymap(lesions, simBehavior,
                            upperSparseness=0.9,
                            lowerSparseness=0.005)
 
-23:16:08 Running LESYMAP 0.0.0.9009 
+23:16:08 Running LESYMAP 0.0.0.9201 
 23:16:08 Checking a few things...
 23:16:08 SCCAN method: ignoring patch, nperm, and multiple comparison...
 23:16:08 Searching voxels lesioned >= 10% subjects...326828 found
@@ -195,7 +195,7 @@ lsmLesyPosSidedMaxbased = lesymap(lesions, simBehavior,
                           upperSparseness=0.9,
                           lowerSparseness=0.005)
 
-02:49:04 Running LESYMAP 0.0.0.9009 
+02:49:04 Running LESYMAP 0.0.0.9201 
 02:49:04 Checking a few things...
 02:49:04 SCCAN method: ignoring patch, nperm, and multiple comparison...
 02:49:04 Searching voxels lesioned >= 10% subjects...326828 found
