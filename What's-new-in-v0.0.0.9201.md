@@ -49,9 +49,8 @@ The standard approach of LESYMAP is to run SCCAN and remove voxels with weights 
 
 #### Examples
 
-An inverted simulation example:
+A reproducible example with two opposite brain-behavior relationships:
 ```
-
 library(LESYMAP)
 lesydata = file.path(find.package('LESYMAP'),'extdata')
 filenames = Sys.glob(file.path(lesydata, 'lesions', 'Subject*.nii.gz'))
@@ -76,4 +75,54 @@ simBehavior = rowMeans(sims$behavLoad)
 # create a folder to save results
 dir.create('/DATA/dorian/lsmLesySimulations')
 setwd('/DATA/dorian/lsmLesySimulations')
+```
+
+A search for sparseness both positive and negative converges correctly on the negative side, and finds both areas in the correct relationship with behavior:
+```
+lsmLesyDualSided = lesymap(lesions, simBehavior,
+                            method='sccan',
+                            directionalSCCAN=T,
+                            upperSparseness=0.9,
+                            lowerSparseness=-0.9)
+
+23:15:42 Running LESYMAP 0.0.0.9009 
+23:15:42 Checking a few things...
+23:15:43 SCCAN method: ignoring patch, nperm, and multiple comparison...
+23:15:43 Searching voxels lesioned >= 10% subjects...326828 found
+23:15:43 noPatch true - Patches will not be used...
+23:15:43 Computing lesion matrix... 131x326828
+23:15:49 Running analysis: sccan ...
+       Searching for optimal sparseness:
+         lower/upper bound:	  -0.9 / 0.9
+         cvRepetitions:		  3
+         nFolds:		  4
+         sparsenessPenalty:	  0.03
+         optim tolerance:	  0.03
+23:15:53        Checking sparseness -0.212 ... CV correlation 0.739 (0.785) (cost=0.267)
+23:50:33        Checking sparseness 0.212 ... CV correlation 0.456 (0.587) (cost=0.550)
+00:03:09        Checking sparseness -0.475 ... CV correlation 0.731 (0.767) (cost=0.284)
+00:35:29        Checking sparseness -0.314 ... CV correlation 0.737 (0.778) (cost=0.273)
+01:08:58        Checking sparseness -0.05 ... CV correlation 0.727 (0.789) (cost=0.274)
+01:44:24        Checking sparseness -0.189 ... CV correlation 0.739 (0.786) (cost=0.266)
+02:18:59        Checking sparseness -0.151 ... CV correlation 0.739 (0.788) (cost=0.265)
+02:54:11        Checking sparseness -0.112 ... CV correlation 0.738 (0.791) (cost=0.265)
+03:29:47        Checking sparseness -0.102 ... CV correlation 0.739 (0.791) (cost=0.264)
+04:05:17        Checking sparseness -0.082 ... CV correlation 0.734 (0.791) (cost=0.268)
+04:40:45        Checking sparseness -0.102 ... CV correlation 0.739 (0.791) (cost=0.264)
+       Found optimal sparsenes -0.102 (CV corr=0.739 p=0.00000000000000000000000717)
+       Calling SCCAN with:
+            Components:		 1
+            Use ranks:		 1
+            Sparseness:		 -0.102
+            Cluster threshold:	 150
+            Smooth sigma:	 0.4
+            Iterations:		 20
+            maxBased:		 FALSE
+            directionalSCCAN:	 TRUE
+            Permutations:	 0
+05:19:42 Preparing images...
+05:19:42 Logging call details...
+05:19:42 Done! 6.1 hours 
+
+save.lesymap(lsmLesyDualSided, 'lsmLesyDualSided')
 ```
