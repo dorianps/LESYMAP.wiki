@@ -9,7 +9,7 @@ To address this issue, we updated LESYMAP to allow both positive and negative vo
 
 ### Introducing directional SCCAN
 To allow the assignment of both positive and negative voxel weights, changes were made to:
-1. force the search of both positive and negative weights
+1. allow the search of both positive and negative voxel weights
 2. return a map with correctly oriented voxel weights with respect to behavior.  
   
 Tests shows that the new approach works well both with old simulations and with new simulations with opposite direction. 
