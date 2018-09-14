@@ -44,9 +44,7 @@ Check if the side with the maximum CV correlation corresponds to what LESYMAP fo
 
 #### Introducing the `maxBased` argument
 *Note, this is an experimental feature.*  
-The standard approach of LESYMAP is to run SCCAN and removing voxels with weights <10% of the peak weight. Another approach would be to run the 10% thresholding directly within SCCAN iterations. This is done by using `maxBased=TRUE`. Since SCCAN uses internal pruning of voxels based on an arbitrary 10% threshold, this solution follows a different convergence strategy from the standard LESYMAP approach. We have noticed that, generally, the maxBased solution matches very well the standard LESYMAP solution, but this is not always true. Sometimes the maxBased solutions seem suboptimal and highly divergent from the standard LESYMAP solution. From a runtime perspective, the maxBased solution is much faster, on the order of 3-8 times faster. Yet, the lack of consistency does not warrant the gain in time.  
-  
-*Important! The optimal sparseness identified with `maxBased=TRUE` cannot be applied to an analysis with `maxBased=FALSE`. The two approaches use sparseness in a different way.*
+The standard approach of LESYMAP is to run SCCAN and remove voxels with weights <10% of the peak weight. However, SCCAN can do this approach by itself in a sort of "internal thresholding" after each iteration. This process is much faster than standard SCCAN, and often produces similar results. However, we have noticed that `maxBased` solutions may diverge considerably from the standard solution found in LESYMAP, so this feature is there just for experimental approaches, not to be used routinely. From a runtime perspective, maxBased SCCAN is 3-20 times faster than regular SCCAN. Note that the two approaches yield different optimized sparseness values, so maxBased cannot be used to accelerate the search for optimal sparseness either.
 
-[TO BE CONTINUED]
 
+#### Examples
