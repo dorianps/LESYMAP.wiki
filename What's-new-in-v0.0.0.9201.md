@@ -126,3 +126,4 @@ lsmLesyDualSided = lesymap(lesions, simBehavior,
 
 save.lesymap(lsmLesyDualSided, 'lsmLesyDualSided')
 ```
+![2018-09-14_13h20_34](https://user-images.githubusercontent.com/9083517/45565337-4d976880-b821-11e8-8845-1990e9145d9e.png)
