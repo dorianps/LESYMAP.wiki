@@ -242,4 +242,4 @@ Conclusion: constraining voxel weights to be unsigned may miss complex brain-beh
 
 ******  
 Note:  
-Although we use the term SCCAN, the approach currently maps a single behavioral score, therefore acts like a sparse regression approach.
+Although we use the term SCCAN, the approach currently maps a single behavioral score, therefore can be considered a sparse regression approach.
