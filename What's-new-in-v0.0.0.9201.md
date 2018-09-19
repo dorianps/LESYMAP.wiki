@@ -238,7 +238,7 @@ save.lesymap(lsmLesyPosSidedMaxbased, 'lsmLesyPosSidedMaxbased')
 This time the anterior region is missed and the posterior is found.
 ![2018-09-14_13h29_35](https://user-images.githubusercontent.com/9083517/45565801-c77c2180-b822-11e8-9dc4-03d7ed9bd3f5.png)
   
-Conclusion: constraining voxel weights to be unsigned may miss complex brain-behavior relationships. This is resolved by removing the constraint and using directional SCCAN.
+Conclusion: unsigned voxel weights may miss complex brain-behavior relationships. This is resolved using directional SCCAN to obtained signed voxel weights.
 
 ******  
 Note:  
