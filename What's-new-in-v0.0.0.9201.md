@@ -36,7 +36,7 @@ You may think that a negative sparseness doesn't **force** voxels to have mixed 
 LESYMAP uses the `optimize()` function in R to search for optimal sparseness. This function identifies the best solution if the distribution is unimodal, i.e., if there is a single peak of sparseness that yields maximum CV correlation. The new approach of searching positive and negative sparseness likely forms a bimodal distribution, i.e., there are two peaks, one on the positive side and one on the negative side. In these cases, there is a risk that optimization is stuck in a local minimum without finding the global minimum, which might be on the other side. Our initial checks show that, despite this issue, the optimization converges systematically on the correct side.  
   
 If you want to check this issue on your own data, run LESYMAP twice: one time with
-`lowersparseness=-9; upperSparseness=-0.005`  
+`lowerSparseness=-0.9; upperSparseness=-0.005`  
 and one time with   
 `lowerSparseness=0.005; upperSparseness=0.9`.  
 Check if the side with the maximum CV correlation corresponds to what LESYMAP found automatically by itself. If you see discrepancies, let us know so we can consider integrating dual side search in LESYMAP. Currently, it doesn't seem worth to integrate such a lengthy procedure as a standard approach in LESYMAP.
