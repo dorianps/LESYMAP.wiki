@@ -37,7 +37,7 @@ The plotted result should look like this:
 ![BMfast](https://user-images.githubusercontent.com/9083517/54469625-dfe8dc80-4770-11e9-80c8-93d1a0ca4ef5.png)
 
 
-## Run a multivariate example using SCCAN (~10 minutes)
+## Run a multivariate example using SCCAN (~7 minutes)
 ```r
 library(LESYMAP)
 lesydata = file.path(find.package('LESYMAP'),'extdata')
