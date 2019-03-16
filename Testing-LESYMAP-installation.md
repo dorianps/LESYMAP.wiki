@@ -50,19 +50,19 @@ template = antsImageRead(Sys.glob(file.path(lesydata, 'template', 'ch2.nii.gz'))
 plot(template, lsm$stat.img)
 ```  
 
->22:32:31 Running LESYMAP 0.0.0.9210  
-22:32:31 Checking a few things...  
-22:32:31 Loading behavioral data...131 scores found.  
-22:32:31 Filenames as input, checking lesion values on 1st image...  
-22:32:32 SCCAN method: ignoring patch, nperm, and multiple comparison...  
-22:32:32 Searching voxels lesioned >= 10% subjects...326828 found  
-22:33:22 noPatch true - Patches will not be used...  
-22:33:22 Computing lesion matrix... 131x326828  
-22:33:49 Running analysis: sccan ...  
+>22:24:49 Running LESYMAP 0.0.0.9210   
+22:24:49 Checking a few things...  
+22:24:49 Loading behavioral data...131 scores found.  
+22:24:50 Filenames as input, checking lesion values on 1st image...  
+22:24:51 SCCAN method: ignoring patch, nperm, and multiple comparison...  
+22:24:51 Searching voxels lesioned >= 10% subjects...326828 found  
+22:25:41 noPatch true - Patches will not be used...  
+22:25:42 Computing lesion matrix... 131x326828  
+22:26:10 Running analysis: sccan ...  
        Calling SCCAN with:  
             Components:		 1  
             Use ranks:		 1  
-            Sparseness:		 0.019  
+            Sparseness:		 0.19  
             Cluster threshold:	 150  
             Smooth sigma:	 0.4  
             Iterations:		 20  
@@ -70,13 +70,14 @@ plot(template, lsm$stat.img)
             directionalSCCAN:	 TRUE  
             optimizeSparseness:	 FALSE  
             validateSparseness:	 FALSE  
-22:43:48 Preparing images...  
-22:43:49 Logging call details...  
-22:43:49 Done! 11.3 mins   
+22:31:19 Preparing images...  
+22:31:19 Logging call details...  
+22:31:19 Done! 6.5 mins  
   
   
 The plotted result should look like this:  
-![sccan1](https://user-images.githubusercontent.com/9083517/54469846-681cb100-4774-11e9-8123-2e613d432161.png)
+![sccan2](https://user-images.githubusercontent.com/9083517/54469923-baaa9d00-4775-11e9-8a45-3ae1f3c15e6a.png)
+
   
 ***  
 If you notice a substantial difference with the maps you see on your screen, open a Github [issue](https://github.com/dorianps/LESYMAP/issues) and post some screeshots.
