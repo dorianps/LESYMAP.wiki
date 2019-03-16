@@ -1,7 +1,7 @@
-This update focuses mostly on improving the SCCAN method.
+Version 0.0.0.9201 focused mostly on improving the SCCAN method, and is described below. Other changes in more recent versions are described in the [NEWS](https://github.com/dorianps/LESYMAP/blob/master/NEWS) file.
 
 ******  
-### Why the change?
+### Why the changes of v0.0.0.9201?
 In earlier LESYMAP versions, SCCAN weights were unidirectional, they could not capture both negative and positive relationships with behavior. While this approach works fine for many analyses, the unidirectional relationship does not always reflect lesion-to-symptom relationships. On one side, there is literature showing that partial lesion or preservation of some regions may exacerbate cognitive deficits. On the other side, researchers have observed dual sided effects in mass-univariate analyses.
 
 To address this issue, we updated LESYMAP to allow both positive and negative voxel weights.
