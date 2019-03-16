@@ -44,7 +44,8 @@ lesydata = file.path(find.package('LESYMAP'),'extdata')
 filenames = Sys.glob(file.path(lesydata, 'lesions', 'Subject*.nii.gz'))
 behavior = Sys.glob(file.path(lesydata, 'behavior', 'behavior.txt'))
 
-lsm = lesymap(filenames, behavior, method = 'sccan', sparseness=0.19, validateSparseness=FALSE)
+lsm = lesymap(filenames, behavior, method = 'sccan', 
+         sparseness=0.19, validateSparseness=FALSE)
 
 template = antsImageRead(Sys.glob(file.path(lesydata, 'template', 'ch2.nii.gz')))
 plot(template, lsm$stat.img)
