@@ -6,6 +6,8 @@
   
 [Installing LESYMAP](https://github.com/dorianps/LESYMAP/wiki/Lesymap-Installation)  
   
+[Testing LESYMAP](https://github.com/dorianps/LESYMAP/wiki/Testing-LESYMAP-installation)
+  
 [Registering lesions in template space](https://github.com/dorianps/LESYMAP/wiki/Registering-lesions-in-template-space)
   
 [Provided data](https://github.com/dorianps/LESYMAP/wiki/Data)  
