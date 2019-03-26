@@ -1,4 +1,4 @@
-### Dorian Pustina
+#### Dorian Pustina
 Creator and maintainer of the LESYMAP package.
 
 #### Brian Avants
